@@ -1,9 +1,8 @@
 import os
 from pathlib import Path
-from typing import Any, assert_never
+from typing import assert_never
 
 import sentry_sdk
-from celery.schedules import crontab
 from sentry_sdk.integrations.celery import CeleryIntegration
 from sentry_sdk.integrations.django import DjangoIntegration
 
@@ -112,57 +111,6 @@ except ImportError:
 else:
     INSTALLED_APPS.append("debug_toolbar")
 
-
-# Celery settings
-CELERY_BROKER_URL = os.environ["CELERY_BROKER_URL"]
-CELERY_RESULT_BACKEND = "rpc"
-CELERY_RESULT_PERSISTENT = True  # Don't reset msgs after broker restart (requires RPC)
-CELERY_TASK_SERIALIZER = "json"
-CELERY_ACCEPT_CONTENT = ["json"]
-
-# Try to schedule tasks three times.
-# - First retry: immediate
-# - Second retry: half a second later
-#
-# This prevents tasks from hanging forever when the broker is down.
-CELERY_BROKER_TRANSPORT_OPTIONS: dict[str, Any] = {
-    "max_retries": 2,
-    "interval_start": 0,
-    "interval_step": 0.5,
-    "interval_max": 1,
-}
-
-CELERY_BEAT_SCHEDULE = {
-    "purge-old-medical-data": {
-        "task": "ws.tasks.purge_old_medical_data",
-        "schedule": crontab(minute=0, hour=2, day_of_week=2),
-    },
-    "send-trip-summaries-email": {
-        "task": "ws.tasks.send_trip_summaries_email",
-        # Tuesdays around noon (ignore DST)
-        "schedule": crontab(minute=0, hour=17, day_of_week=2),
-    },
-    "remind-participants-to-renew": {
-        "task": "ws.tasks.remind_participants_to_renew",
-        # Every day at 5pm EST (ignore DST)
-        "schedule": crontab(minute=0, hour=22),
-    },
-    "send-sole-itineraries": {
-        "task": "ws.tasks.send_sole_itineraries",
-        "schedule": crontab(minute=0, hour=4),
-    },
-    "run-ws-lottery": {
-        "task": "ws.tasks.run_ws_lottery",
-        "schedule": crontab(minute=0, hour=14, month_of_year=[1, 2], day_of_week=3),
-    },
-    "email-all-activity-chairs-about-unapproved-trips": {
-        "task": "ws.tasks.email_all_activity_chairs_about_unapproved_trips",
-        # 10 am and 7 pm daily
-        "schedule": crontab(hour="14,23", minute="59"),
-    },
-}
-
-CELERY_TIMEZONE = "UTC"
 
 CRISPY_TEMPLATE_PACK = "bootstrap3"
 

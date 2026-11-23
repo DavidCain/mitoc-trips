@@ -99,7 +99,7 @@ repository = "https://github.com/DavidCain/mitoc-trips/"
 
 dependencies = [
   "beautifulsoup4",
-  "celery>=5",
+  "celery[sqs]>=5",
   "crispy-bootstrap3",
   "django-allauth[socialaccount]==65.12.1", # Newer versions are breaking login with a plain 403
   "django-cors-headers",
