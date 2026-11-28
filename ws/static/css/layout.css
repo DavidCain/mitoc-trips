@@ -77,9 +77,15 @@ leader-select .ui-select-container {
 
 
 /* Wrap participant emails for easy copying */
-pre.wrapped-emails {
-  white-space: pre-line;
+.wrapped-emails {
+  font-family: monospace;
   word-break: break-word;
+  /* Stolen from Bootstrap <pre> */
+  background-color: #f5f5f5;
+  margin: 0 0 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 /* Styles lifted from Djangular for rendering errors nicely */
