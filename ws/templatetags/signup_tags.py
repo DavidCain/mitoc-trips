@@ -295,7 +295,11 @@ def count_affiliations(participants: Iterable[models.Participant]) -> str:
         (par.affiliation_enum for par in participants),
         key=lambda aff: (
             list(SimpleMitAffiliation).index(_simple_mit_category(aff)),
-            affiliations.ALL.index(aff),
+            affiliations.ALL.index(
+                affiliations.NON_AFFILIATE
+                if aff == affiliations.DEPRECATED_STUDENT
+                else aff
+            ),
         ),
     )
 
@@ -306,8 +310,12 @@ def count_affiliations(participants: Iterable[models.Participant]) -> str:
     )
     if not main_categories:
         return ""
+
     specific_affiliations = ", ".join(
-        _counted_affiliations(aff.VALUE for aff in participant_affiliations)
+        _counted_affiliations(
+            ("Unspecified student" if aff.VALUE == "Student" else aff.VALUE)
+            for aff in participant_affiliations
+        )
     )
     return f"{main_categories} ({specific_affiliations})"
 

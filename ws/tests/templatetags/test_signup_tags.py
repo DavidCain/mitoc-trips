@@ -501,13 +501,15 @@ class CountAffiliationsTest(SimpleTestCase):
             # MIT *alumni*
             factories.ParticipantFactory.build(affiliation="ML"),
             factories.ParticipantFactory.build(affiliation="ML"),
+            # Legacy students, not specified
+            factories.ParticipantFactory.build(affiliation="S"),
         ]
         self.assertEqual(
             signup_tags.count_affiliations(participants),
             (
-                "3 MIT students, 1 MIT affiliate, 5 others "
+                "3 MIT students, 1 MIT affiliate, 6 others "
                 # We report *in order* of the three main groups:
-                "(1 MIT undergrad, 2 MIT grad students, 1 MIT affiliate, 1 Non-MIT undergrad, 2 Non-MIT grad students, 2 MIT alumni)"
+                "(1 MIT undergrad, 2 MIT grad students, 1 MIT affiliate, 1 Non-MIT undergrad, 2 Non-MIT grad students, 2 MIT alumni, 1 Unspecified student)"
             ),
         )
 
