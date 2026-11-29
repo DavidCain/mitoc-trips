@@ -16,5 +16,5 @@
 </div>
 
 {% if show_membership_status %}
-  {% membership_status user.participant True True False False %}
+  {% membership_status request.path user.participant True True False False %}
 {% endif %}

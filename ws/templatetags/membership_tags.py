@@ -4,7 +4,6 @@ from types import MappingProxyType
 from typing import Any
 
 from django import template
-from django.template.context import Context
 
 from ws import models
 from ws.utils import dates as date_utils
@@ -26,9 +25,9 @@ STATUS_TO_BOOTSTRAP_LABEL: Mapping[membership_api.Status, str] = MappingProxyTyp
 )
 
 
-@register.inclusion_tag("for_templatetags/membership_status.html", takes_context=True)
+@register.inclusion_tag("for_templatetags/membership_status.html")
 def membership_status(  # noqa: PLR0913
-    context: Context,
+    next_url: str,
     participant: models.Participant,
     can_link_to_pay_dues: bool,
     can_link_to_sign_waiver: bool,
@@ -95,7 +94,7 @@ def membership_status(  # noqa: PLR0913
         "label_class": STATUS_TO_BOOTSTRAP_LABEL[status],
         "link_to_pay_dues": link_to_pay_dues,
         "link_to_sign_waiver": link_to_sign_waiver,
-        "next_url": context["request"].path,
+        "next_url": next_url,
         "personalize": personalize,
         "today": today,
         "waiver_valid_until": waiver_valid_until,

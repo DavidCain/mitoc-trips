@@ -94,7 +94,7 @@
 
   {% if viewing_participant %}
     <div class="col-md-6">
-      {% membership_status viewing_participant True True True False %}
+      {% membership_status request.path viewing_participant True True True False %}
     </div>
   {% endif %}
 </div>

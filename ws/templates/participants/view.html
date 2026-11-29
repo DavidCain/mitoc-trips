@@ -203,7 +203,7 @@
 
     <div class="row">
       <div class="col-md-12 col-sm-6">
-        {% membership_status participant user_viewing user_viewing False just_signed %}
+        {% membership_status request.path participant user_viewing user_viewing False just_signed %}
       </div>
       <div class="col-md-12 col-sm-6">
         <outstanding-rentals data-user-id="{{ participant.user_id }}">
