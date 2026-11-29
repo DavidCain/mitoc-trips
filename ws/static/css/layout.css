@@ -165,10 +165,13 @@ h3#car label {
   position: relative;
   display: inline-block;
 }
-edit-profile-photo {
+.edit-profile-photo {
   position:absolute;
   bottom: 10px;
   right: 10px;
+}
+details[open] > .edit-profile-photo {
+  display: none;
 }
 
 h4#car label {

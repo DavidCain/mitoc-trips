@@ -1,22 +1,4 @@
 angular.module('ws.profile', [])
-.directive('editProfilePhoto', function($uibModal) {
-  return {
-    restrict: 'E',
-    scope: {
-      participantEmail: '@?',
-      gravatarOptedOut: '='
-    },
-    template: "<button data-ng-click='openModal()' class='btn btn-default btn-xs'><i class='fas fa-lg fa-pencil-alt'></i></button>",
-    link: function (scope, element, attrs) {
-      scope.openModal = function() {
-        $uibModal.open({
-        templateUrl: '/static/template/edit-gravatar-modal.html',
-        scope: scope
-        });
-      };
-    }
-  };
-})
 .directive('outstandingRentals', function($http, $filter) {
   return {
     restrict: 'E',

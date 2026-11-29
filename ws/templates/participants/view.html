@@ -64,10 +64,27 @@
               <div class="profile-photo">
                 {{ participant|avatar:200 }}
                 {% if user_viewing %}
-                  <edit-profile-photo
-                    data-participant-email="{{ participant.email }}"
-                    data-gravatar-opted-out="{{ participant.gravatar_opt_out|yesno:'true,false' }}">
-                  </edit-profile-photo>
+                  <details>
+                    <summary class="edit-profile-photo btn btn-default btn-xs"><i class="fas fa-lg fa-pencil-alt"></i></summary>
+                    {% if participant.gravatar_opt_out %}
+                      <p>
+                        You have opted out of using Gravatar to display a profile photo.
+                      </p>
+                      <p>
+                        If you wish to have a profile photo displayed by Gravatar,
+                        <a href="/privacy/settings/">modify your privacy settings</a>.
+                      </p>
+                    {% else %}
+                      <p>
+                        To create or modify your profile photo,
+                        <a href="https://gravatar.com/emails">sign into Gravatar</a>
+                        and upload an image to match {{ participant.email }}.
+                      </p>
+                      <p>
+                        If you'd like, you can <a href="/privacy/settings/">opt out</a> of Gravatar entirely.
+                      </p>
+                    {% endif %}
+                  </details>
                 {% endif %}
               </div>
             </div>
