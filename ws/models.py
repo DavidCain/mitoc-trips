@@ -1596,6 +1596,20 @@ class LotteryInfo(models.Model):
     def is_driver(self) -> bool:
         return self.car_status in {"own", "rent"}
 
+    @property
+    def driver_summary(self) -> str:
+        if self.car_status == "own":
+            msg = "Can drive others"
+        elif self.car_status == "rent":
+            msg = "Willing to rent"
+        elif self.car_status == "self":
+            msg = "Will drive self"
+        else:
+            return ""
+        if self.number_of_passengers:
+            msg += f", able to drive {self.number_of_passengers} passengers"
+        return msg
+
 
 class LotterySeparation(models.Model):
     """When running the Winter School lottery, ensure that two participants are separate.

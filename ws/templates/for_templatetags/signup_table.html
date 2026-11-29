@@ -1,30 +1,41 @@
-<table class="footable">
-    <thead>
-        <tr>
-            <th>Name</th>
-            {% if has_notes %}
-            <th data-sort-ignore="true">Notes</th>
-            {% endif %}
-            {% if show_drivers %}
-            <th data-sort-ignore="true">Car</th>
-            <th data-sort-ignore="true">Passengers</th>
-            {% endif %}
-        </tr>
-    </thead>
+<table class="table table-bordered">
+  <thead>
+    <tr class="active">
+      <th>Name</th>
+      {% if has_notes %}
+        <th>Notes</th>
+      {% endif %}
+    </tr>
+  </thead>
 
-    <tbody>
-        {% for signup in signups %}
-        <tr>
-            <td>{{ signup.participant }}</td>
-            {% if has_notes %}
-            <td>{{ signup.notes }}</td>
-            {% endif %}
+  <tbody>
+    {% for signup in signups %}
+      <tr>
+        <td>
+          {% with signup.participant.lotteryinfo as info %}
+            {{ signup.participant.name }}
 
-            {% if show_drivers %}
-            <td>{{ signup.participant.lotteryinfo.car_status }}</td>
-            <td>{{ signup.participant.lotteryinfo.number_of_passengers|default_if_none:"" }}</td>
+            {% if info and info.car_status != "none" %}
+              <span class="badge" data-uib-tooltip="{{ info.driver_summary }}">
+                {% if info.car_status == "own" %}
+                  <i class="fa fa-car"></i>
+                {% elif info.car_status == "rent" %}
+                  <i class="fa fa-taxi"></i>
+                {% elif info.car_status == "self" %}
+                  <i class="fa fa-car-alt"></i>
+                {% endif %}
+                {% if info.number_of_passengers %}
+                +{{info.number_of_passengers}}
+                {% endif %}
+              </span>
             {% endif %}
-        </tr>
-        {% endfor %}
-    </tbody>
+          {% endwith %}
+        </td>
+
+        {% if has_notes %}
+          <td>{{ signup.notes }}</td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+  </tbody>
 </table>

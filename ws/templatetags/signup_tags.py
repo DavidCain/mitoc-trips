@@ -187,7 +187,6 @@ def drop_off_trip(trip, existing_signup):
 @register.inclusion_tag("for_templatetags/signup_table.html")
 def signup_table(
     signups: QuerySet[models.SignUp],
-    has_notes: bool = False,
     show_drivers: bool = False,
     all_participants: QuerySet[models.Participant] | None = None,
 ) -> dict[str, Any]:
@@ -197,15 +196,17 @@ def signup_table(
     who do not have a signup object associated with them (e.g. the people who created
     the trip, or a chair who added themselves directly by editing the trip)
     """
+    has_notes = any(s.notes for s in signups)
+
     # If there are participants not included in the signup list, put these
     # participants in the front of the list
-
     if all_participants:
         signed_up = {signup.participant.id for signup in signups}
         no_signup = all_participants.exclude(id__in=signed_up)
         fake_signups = [{"participant": leader} for leader in no_signup]
         # TODO: Combining fake dictionaries & real models isn't smart.
         signups = chain(fake_signups, signups)  # type: ignore[assignment]
+
     return {
         "signups": signups,
         "has_notes": has_notes,
@@ -239,7 +240,7 @@ def driver_table(cars):
 
 
 @register.inclusion_tag("for_templatetags/not_on_trip.html")
-def not_on_trip(trip, signups_on_trip, signups_off_trip, display_notes):
+def not_on_trip(trip, signups_on_trip, signups_off_trip):
     """Display a table of participants who're not on the given trip.
 
     Handles displaying all participants who were:
@@ -257,7 +258,6 @@ def not_on_trip(trip, signups_on_trip, signups_off_trip, display_notes):
         "signups_on_trip": signups_on_trip,
         "signups_off_trip": signups_off_trip,
         "display_table": display_table,
-        "display_notes": display_notes,
     }
 
 

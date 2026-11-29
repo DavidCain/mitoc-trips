@@ -291,11 +291,6 @@ def view_trip(
         "is_trip_leader": perm_utils.leader_on_trip(participant, trip),
         "viewing_participant": participant,
         "user": user,
-        "has_notes": (
-            bool(trip.notes)
-            or any(s.notes for s in signups)
-            or any(s.notes for s in leader_signups)
-        ),
         "signups": {
             "waitlist": wl_signups,
             "off_trip": signups.filter(on_trip=False).exclude(pk__in=wl_signups),
