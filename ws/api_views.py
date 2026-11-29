@@ -37,41 +37,6 @@ from ws.utils.member_stats import (
 )
 
 
-class SimpleSignupsView(DetailView):
-    """Give the name and email of leaders and signed up participants."""
-
-    model = models.Trip
-
-    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> JsonResponse:
-        trip = self.get_object()
-
-        on_trip = trip.signed_up_participants.filter(signup__on_trip=True)
-        signups = {
-            "onTrip": on_trip.values("name", "email"),
-            "waitlist": [
-                {"name": s.participant.name, "email": s.participant.email}
-                for s in trip.waitlist.signups.select_related("participant")
-            ],
-        }
-
-        return JsonResponse(
-            {
-                "signups": {
-                    key: [{"participant": par} for par in participants]
-                    for key, participants in signups.items()
-                },
-                "leaders": list(trip.leaders.values("name", "email")),
-                "creator": {"name": trip.creator.name, "email": trip.creator.email},
-            }
-        )
-
-    def dispatch(self, request, *args, **kwargs):
-        """Participant object must exist, but it need not be current."""
-        if not self.request.participant:
-            return JsonResponse({}, status=403)
-        return super().dispatch(request, *args, **kwargs)
-
-
 class FormatSignupMixin:
     request: HttpRequest
 

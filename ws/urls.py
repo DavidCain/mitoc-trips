@@ -414,11 +414,6 @@ urlpatterns = [
         api_views.UserRentalsView.as_view(),
         name="json-rentals",
     ),
-    path(
-        "trips/<int:pk>/signups/",
-        api_views.SimpleSignupsView.as_view(),
-        name="json-signups",
-    ),
     path("stats/", views.StatsView.as_view(), name="stats"),
     path("stats/leaderboard/", views.LeaderboardView.as_view(), name="leaderboard"),
     path(

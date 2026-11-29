@@ -743,46 +743,6 @@ class AdminTripSignupsViewTest(TestCase):
             "creator": {"name": "Tim B", "email": mock.ANY},
         }
         self.assertEqual(resp.json(), expected)
-        simple_resp = self.client.get(f"/trips/{trip.pk}/signups/")
-        self.assertEqual(
-            simple_resp.json()["signups"],
-            {
-                "onTrip": [
-                    {
-                        "participant": {
-                            "name": first_on_trip.participant.name,
-                            "email": first_on_trip.participant.email,
-                        }
-                    },
-                    {
-                        "participant": {
-                            "name": second_on_trip.participant.name,
-                            "email": second_on_trip.participant.email,
-                        }
-                    },
-                ],
-                "waitlist": [
-                    {
-                        "participant": {
-                            "name": top_of_waitlist.participant.name,
-                            "email": top_of_waitlist.participant.email,
-                        }
-                    },
-                    {
-                        "participant": {
-                            "name": second_on_waitlist.participant.name,
-                            "email": second_on_waitlist.participant.email,
-                        }
-                    },
-                    {
-                        "participant": {
-                            "name": bottom_of_waitlist.participant.name,
-                            "email": bottom_of_waitlist.participant.email,
-                        }
-                    },
-                ],
-            },
-        )
 
 
 class RawMembershipStatsviewTest(TestCase):
