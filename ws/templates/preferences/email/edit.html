@@ -6,7 +6,7 @@
 {{ block.super }}
 
 <h1>Email preferences</h1>
-<em>Email on file: {{ viewing_participant.email }}</em> [<a href="{% url 'edit_profile' %}">edit</a>]
+<em data-ng-non-bindable>Email on file: {{ viewing_participant.email }}</em> [<a href="{% url 'edit_profile' %}">edit</a>]
 
 <form method="post" action=".">
   {% csrf_token %}

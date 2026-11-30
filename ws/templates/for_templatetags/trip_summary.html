@@ -1,9 +1,9 @@
 {% load markdown_tags %}
 {% load misc_tags %}
 {% load trip_tags %}
-<h2>{% trip_icon trip %} {{ trip.name }}</h2>
+<h2 data-ng-non-bindable>{% trip_icon trip %} {{ trip.name }}</h2>
 
-<dl class="dl-horizontal">
+<dl class="dl-horizontal" data-ng-non-bindable>
     {% if trip.leaders.all %}
       <dt>Leaders</dt>
       <dd>
@@ -67,7 +67,7 @@
     {% endif %}
 </dl>
 
-<div class="trip-description">
+<div class="trip-description" data-ng-non-bindable>
   {{ trip.description|markdown }}
 </div>
 

@@ -13,7 +13,7 @@
   <tbody>
     {% for trip in trip_list %}
       <tr>
-        <td>
+        <td data-ng-non-bindable>
           {# NOTE: A collapsed footable renders the plus icon before this, on the same line. #}
           {% trip_icon trip %}<a href="{% url 'view_trip' trip.id %}">{{ trip.name|truncatechars:max_title_chars }}</a>
           <ul class="list-unstyled">
@@ -39,7 +39,7 @@
             {% endif %}
           </td>
         {% endif %}
-        <td>
+        <td data-ng-non-bindable>
           {% for leader in trip.leaders_with_rating|slice:":5" %}
             <div class="nowrap">{{ leader }}</div>
           {% endfor %}

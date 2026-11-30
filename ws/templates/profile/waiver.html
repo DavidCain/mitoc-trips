@@ -29,7 +29,7 @@ Sign waiver
     <div class="col-md-6 col-md-pull-6">
       {% if viewing_participant %}
         <h3><i class="fas fa-user"></i> Personal </h3>
-        <dl class="dl-horizontal">
+        <dl class="dl-horizontal" data-ng-non-bindable>
           <dt>Name</dt>
           <dd>{{ viewing_participant.name }}</dd>
           <dt>Email</dt>
@@ -41,7 +41,7 @@ Sign waiver
         </dl>
 
         <h3><i class="fas fa-medkit"></i> Emergency Contact </h3>
-        <dl class="dl-horizontal">
+        <dl class="dl-horizontal" data-ng-non-bindable>
           <dt>Name</dt>
           <dd>{{ viewing_participant.emergency_info.emergency_contact.name }}</dd>
           <dt>Relationship</dt>
