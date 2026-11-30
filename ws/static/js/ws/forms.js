@@ -236,38 +236,6 @@ angular.module('ws.forms', ['ui.select', 'ngSanitize'])
     }
   };
 })
-.directive('delete', function($http, $window, $uibModal) {
-  return {
-    restrict: 'E',
-    scope: {
-      objId: '=',
-      apiSlug: '@',
-      label: '@?',
-    },
-    replace: true,  // So that .btn will be styled appropriately in btn-group
-    templateUrl: '/static/template/delete.html',
-    link: function (scope, element, attrs) {
-      scope.deleteObject = function() {
-        if (!scope.apiSlug || !scope.objId) {
-          scope.error = "Object unknown; unable to delete";
-        }
-        $http.post('/' + scope.apiSlug + '/' + scope.objId + '/delete/').then(function() {
-          $window.location.href = '/';
-        },
-        function() {
-          scope.error = "An error occurred deleting the object.";
-        });
-      };
-
-      scope.confirmDelete = function() {
-        $uibModal.open({
-          templateUrl: '/static/template/delete-modal.html',
-          scope: scope
-        });
-      };
-    }
-  };
-})
 .directive('participantLookup', function($window) {
   return {
     restrict: 'E',

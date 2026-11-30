@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 import responses
 from bs4 import BeautifulSoup
 from django.contrib import messages
+from django.http import HttpResponseRedirect
 from django.test import TestCase
 from freezegun import freeze_time
 
@@ -463,36 +464,35 @@ class LeaderSignupViewTest(TestCase):
 
 
 class DeleteSignupViewTest(TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.participant = factories.ParticipantFactory.create()
         self.client.force_login(self.participant.user)
         super().setUp()
 
-    def test_get(self):
-        """You cannot delete via a GET (could be exploited by malicious users)."""
+    def test_get(self) -> None:
         signup = factories.SignUpFactory.create(participant=self.participant)
         resp = self.client.get(f"/signups/{signup.pk}/delete/")
-        self.assertEqual(resp.status_code, 302)
-        self.assertEqual(resp.url, f"/trips/{signup.trip.pk}/")
-        self.assertTrue(models.SignUp.objects.filter(pk=signup.pk).exists())
+        self.assertEqual(resp.status_code, 200)
+        signup.refresh_from_db()
 
-    def test_must_be_logged_in(self):
+    def test_must_be_logged_in(self) -> None:
         signup = factories.SignUpFactory.create()
         self.client.logout()
         resp = self.client.post(f"/signups/{signup.pk}/delete/")
         self.assertEqual(resp.status_code, 302)
+        assert isinstance(resp, HttpResponseRedirect)
         self.assertEqual(
             resp.url, f"/accounts/login/?next=/signups/{signup.pk}/delete/"
         )
         self.assertTrue(models.SignUp.objects.filter(pk=signup.pk).exists())
 
-    def test_cannot_delete_somebody_elses(self):
+    def test_cannot_delete_somebody_elses(self) -> None:
         other_signup = factories.SignUpFactory.create()
         resp = self.client.post(f"/signups/{other_signup.pk}/delete/")
         self.assertEqual(resp.status_code, 403)
         self.assertTrue(models.SignUp.objects.filter(pk=other_signup.pk).exists())
 
-    def test_cannot_drop_if_trip_forbids_it(self):
+    def test_cannot_drop_if_trip_forbids_it(self) -> None:
         trip = factories.TripFactory.create(
             let_participants_drop=False, algorithm="fcfs"
         )
@@ -501,22 +501,24 @@ class DeleteSignupViewTest(TestCase):
         self.assertEqual(resp.status_code, 403)
         self.assertTrue(models.SignUp.objects.filter(pk=signup.pk).exists())
 
-    def test_can_always_drop_off_during_lottery(self):
+    def test_can_always_drop_off_during_lottery(self) -> None:
         trip = factories.TripFactory.create(
             let_participants_drop=False, algorithm="lottery"
         )
         signup = factories.SignUpFactory.create(participant=self.participant, trip=trip)
         resp = self.client.post(f"/signups/{signup.pk}/delete/")
         self.assertEqual(resp.status_code, 302)
-        self.assertEqual(resp.url, "/trips/")
+        assert isinstance(resp, HttpResponseRedirect)
+        self.assertEqual(resp.url, f"/trips/{trip.pk}/")
         self.assertFalse(models.SignUp.objects.filter(pk=signup.pk).exists())
 
-    def test_can_drop_off_if_trip_allows_it(self):
+    def test_can_drop_off_if_trip_allows_it(self) -> None:
         trip = factories.TripFactory.create(
             let_participants_drop=True, algorithm="fcfs"
         )
         signup = factories.SignUpFactory.create(participant=self.participant, trip=trip)
         resp = self.client.post(f"/signups/{signup.pk}/delete/")
         self.assertEqual(resp.status_code, 302)
-        self.assertEqual(resp.url, "/trips/")
+        assert isinstance(resp, HttpResponseRedirect)
+        self.assertEqual(resp.url, f"/trips/{trip.pk}/")
         self.assertFalse(models.SignUp.objects.filter(pk=signup.pk).exists())

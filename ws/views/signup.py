@@ -8,14 +8,16 @@ trip (`on_trip=True`). Depending on the particular algorithm, participants that
 were not awarded a spot on the trip may have a waitlist entry created for them.
 """
 
+from typing import Any
+
 from django import db
 from django import forms as django_forms
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.forms import HiddenInput
 from django.forms.utils import ErrorList
-from django.shortcuts import redirect
-from django.urls import reverse, reverse_lazy
+from django.http import HttpRequest, HttpResponseBase
+from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.views.generic import CreateView, DeleteView
 
@@ -141,18 +143,18 @@ class SignUpView(BaseSignUpView):
 
 class DeleteSignupView(DeleteView):
     model = models.SignUp
-    success_url = reverse_lazy("trips")
 
-    def get(self, request, *args, **kwargs):
-        """Request is valid, but method is not (use POST)."""
-        messages.warning(self.request, "Use delete button to remove signups.")
-        trip = self.get_object().trip
-        return redirect(reverse("view_trip", args=(trip.pk,)))
+    def get_success_url(self) -> str:
+        messages.success(self.request, "Successfully dropped off trip")
+        return reverse("view_trip", args=(self.object.trip_id,))
 
     @method_decorator(user_info_required)
-    def dispatch(self, request, *args, **kwargs):
+    def dispatch(
+        self, request: HttpRequest, *args: Any, **kwargs: Any
+    ) -> HttpResponseBase:
+        participant: models.Participant = request.participant  # type: ignore[attr-defined]
         signup = self.get_object()
-        if not signup.participant == request.participant:
+        if not signup.participant == participant:
             raise PermissionDenied
         trip = signup.trip
         drops_allowed = trip.let_participants_drop or (

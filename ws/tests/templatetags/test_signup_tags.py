@@ -239,7 +239,7 @@ class SignupForTripTests(TestCase):
         self.assertIn("You'll find out if you have a spot after the lottery runs.", msg)
 
         self.assertIsNone(soup.find("form"))
-        self.assertTrue(soup.find("delete", attrs={"data-label": "Drop off trip"}))
+        self.assertIsNotNone(soup.find("a", href=f"/signups/{signup.pk}/delete/"))
 
     def test_signed_up_for_fcfs_trip_but_may_drop(self):
         """FCFS trips can optionally support dropping off."""
@@ -248,7 +248,7 @@ class SignupForTripTests(TestCase):
 
         soup = self._render(signup.participant, trip)
         self.assertIsNone(soup.find("form"))
-        self.assertTrue(soup.find("delete", attrs={"data-label": "Drop off trip"}))
+        self.assertIsNotNone(soup.find("a", href=f"/signups/{signup.pk}/delete/"))
 
     def test_signed_up_for_another_trip_that_day(self):
         trip = self._make_trip(name="Some Trip That Same Day")

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load trip_tags %}
+{% load signup_tags %}
+{% block head_title %}Drop off {{ signup.trip.name }}{% endblock head_title %}
+
+{% block content %}
+{{ block.super }}
+
+<h1 data-ng-non-bindable>Drop off {{ signup.trip.name }}</h1>
+
+{% if signup.trip.algorithm == "lottery" %}
+  <div class="alert alert-info">
+    <p>This trip is still in the lottery stage. If you drop off, you won't be placed when the lottery runs.</p>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    <p>You might consider reaching out to the trip leaders to let them know you've dropped.</p>
+  </div>
+{% endif %}
+
+<form action="." method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">
+    <i class="fas fa-fw fa-trash-alt"></i>&nbsp;
+    Drop off trip
+  </button>
+</form>
+{% endblock content %}
