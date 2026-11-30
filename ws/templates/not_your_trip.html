@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
-{% block head_title %}Must be a leader on {{ trip.name }}{% endblock head_title %}
+{% block head_title %}Permission denied for {{ trip.name }}{% endblock head_title %}
 {% block content %}
-<h2>Must be a leader to administrate trip</h2>
-<p>You are not a leader on <a href="{% url 'view_trip' trip.id %}">{{ trip.name }}</a>.</p>
+  <h2>Must be {{ role|default:"a trip leader" }} to administrate trip</h2>
+  <p>You are not {{ role|default:"a trip leader" }} for <a href="{% url 'view_trip' trip.id %}">{{ trip.name }}</a>.</p>
 {% endblock content %}

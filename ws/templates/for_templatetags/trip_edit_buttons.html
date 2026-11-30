@@ -45,5 +45,8 @@
 </div>
 
 {% if is_creator or is_chair %} {# Other trip leaders cannot delete the trip #}
-  <data-delete class="pull-right" data-api-slug="trips" data-obj-id="{{ trip.pk }}"></data-delete>
+  <a role="button" href="{% url 'delete_trip' trip.pk%}" class="btn btn-default pull-right">
+    <i class="fas fa-fw fa-trash-alt"></i>&nbsp;
+    <span data-ng-bind="label || 'Delete'">Delete</span>
+  </a>
 {% endif %}

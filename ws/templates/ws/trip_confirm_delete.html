@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load trip_tags %}
+{% load signup_tags %}
+{% block head_title %}Delete {{ trip.name }}{% endblock head_title %}
+
+{% block content %}
+{{ block.super }}
+
+<h1 data-ng-non-bindable>Delete {{ trip.name }}</h1>
+
+<div class="alert alert-danger">
+  This cannot be undone.
+</div>
+<form action="." method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">
+    <i class="fas fa-fw fa-trash-alt"></i>&nbsp;
+    Delete trip
+  </button>
+</form>
+{% endblock content %}

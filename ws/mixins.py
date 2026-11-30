@@ -73,6 +73,10 @@ class TripTooOldError(Exception):
     pass
 
 
+class NotTripCreatorError(Exception):
+    pass
+
+
 class NotATripLeaderError(Exception):
     pass
 
@@ -80,7 +84,9 @@ class NotATripLeaderError(Exception):
 def _ensure_trip_modification_allowed(
     trip: models.Trip,
     request: HttpRequest,
+    *,
     forbid_old_trips: bool = False,
+    creator_allowed_other_leaders_forbidden: bool = False,
 ) -> None:
     activity_enum = trip.required_activity_enum()
     is_chair = (
@@ -99,8 +105,39 @@ def _ensure_trip_modification_allowed(
             raise TripTooOldError
 
     participant: models.Participant = request.participant  # type: ignore[attr-defined]
-    if not perm_utils.leader_on_trip(participant, trip, True):
+    if creator_allowed_other_leaders_forbidden:
+        if trip.creator != participant:
+            raise NotTripCreatorError
+    elif not perm_utils.leader_on_trip(participant, trip, creator_allowed=True):
         raise NotATripLeaderError
+
+
+class CreatorOnlyView(View):
+    forbid_modifying_old_trips: bool
+
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        """Only allow creator, activity chairs, superusers."""
+        forbid_old_trips = getattr(self, "forbid_modifying_old_trips", False)
+
+        trip = self.get_object()
+        try:
+            _ensure_trip_modification_allowed(
+                trip,
+                request,
+                forbid_old_trips=forbid_old_trips,
+                creator_allowed_other_leaders_forbidden=True,
+            )
+        except TripTooOldError:
+            return render(request, "cannot_edit_old_trip.html", {"trip": trip})
+        except NotTripCreatorError:
+            return render(
+                request,
+                "not_your_trip.html",
+                {"trip": trip, "role": "the trip creator"},
+            )
+
+        return super().dispatch(request, *args, **kwargs)
 
 
 class TripLeadersOnlyView(View):
@@ -113,7 +150,11 @@ class TripLeadersOnlyView(View):
 
         trip = self.get_object()
         try:
-            _ensure_trip_modification_allowed(trip, request, forbid_old_trips)
+            _ensure_trip_modification_allowed(
+                trip,
+                request,
+                forbid_old_trips=forbid_old_trips,
+            )
         except TripTooOldError:
             return render(request, "cannot_edit_old_trip.html", {"trip": trip})
         except NotATripLeaderError:

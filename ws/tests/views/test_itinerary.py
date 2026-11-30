@@ -50,7 +50,9 @@ class TripItineraryViewTest(TestCase):
     def test_not_leader(self):
         # Normal participants cannot view, but they get a 200 explaining why
         _, soup = self._render()
-        self.assertTrue(soup.find("h2", string="Must be a leader to administrate trip"))
+        self.assertTrue(
+            soup.find("h2", string="Must be a trip leader to administrate trip")
+        )
         self.assertFalse(soup.find("form"))
 
     def test_not_leader_on_trip(self):
@@ -58,7 +60,9 @@ class TripItineraryViewTest(TestCase):
         factories.LeaderRatingFactory.create(
             participant=self.participant, activity=enums.Activity.CLIMBING.value
         )
-        self.assertTrue(soup.find("h2", string="Must be a leader to administrate trip"))
+        self.assertTrue(
+            soup.find("h2", string="Must be a trip leader to administrate trip")
+        )
         self.assertFalse(soup.find("form"))
 
     @freeze_time("2018-02-14 12:25:00 EST")
@@ -255,23 +259,25 @@ class AllTripsMedicalViewTest(TestCase):
 
 
 class TripMedicalViewTest(TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.user = factories.UserFactory.create()
         self.client.force_login(self.user)
 
-    def _assert_cannot_view(self, trip):
+    def _assert_cannot_view(self, trip: models.Trip) -> None:
         response = self.client.get(f"/trips/{trip.pk}/medical/")
         soup = BeautifulSoup(response.content, "html.parser")
-        self.assertTrue(soup.find("h2", string="Must be a leader to administrate trip"))
+        self.assertTrue(
+            soup.find("h2", string="Must be a trip leader to administrate trip")
+        )
 
-    def test_must_have_participant(self):
+    def test_must_have_participant(self) -> None:
         self._assert_cannot_view(factories.TripFactory.create())
 
-    def test_participants_cannot_view(self):
+    def test_participants_cannot_view(self) -> None:
         factories.ParticipantFactory.create(user=self.user)
         self._assert_cannot_view(factories.TripFactory.create())
 
-    def test_leader_for_another_trip(self):
+    def test_leader_for_another_trip(self) -> None:
         participant = factories.ParticipantFactory.create(user=self.user)
         factories.LeaderRatingFactory.create(
             participant=participant, activity=models.LeaderRating.HIKING
@@ -282,7 +288,7 @@ class TripMedicalViewTest(TestCase):
         trip = factories.TripFactory.create()
         self._assert_cannot_view(trip)
 
-    def test_view_as_leader_with_no_wimp(self):
+    def test_view_as_leader_with_no_wimp(self) -> None:
         trip = factories.TripFactory.create(
             wimp=None, program=enums.Program.HIKING.value
         )
@@ -298,13 +304,14 @@ class TripMedicalViewTest(TestCase):
         self.assertIsNone(trip.wimp)
         self.assertNotEqual(trip.program_enum, enums.Program.WINTER_SCHOOL)
         missing = soup.find(id="wimp-missing")
+        assert missing is not None
         self.assertEqual(
             strip_whitespace(missing.text),
             "No WIMP has been assigned to this trip! Set a WIMP?",
         )
         self.assertIsNotNone(missing.find("a", href=f"/trips/{trip.pk}/edit/"))
 
-    def test_view_as_leader_with_wimp_set(self):
+    def test_view_as_leader_with_wimp_set(self) -> None:
         trip = factories.TripFactory.create(
             wimp=factories.ParticipantFactory.create(),
             program=enums.Program.HIKING.value,
@@ -339,7 +346,7 @@ class TripMedicalViewTest(TestCase):
             )
         )
 
-    def test_view_ws_trip_as_wimp(self):
+    def test_view_ws_trip_as_wimp(self) -> None:
         Group.objects.get(name="WIMP").user_set.add(self.user)
         trip = factories.TripFactory.create(
             wimp=None,
@@ -363,7 +370,7 @@ class TripMedicalViewTest(TestCase):
         # The WIMP cannot provide an itinerary, they're not a leader
         self.assertFalse(soup.find("a", href=f"/trips/{trip.pk}/itinerary/"))
 
-    def test_view_as_single_trip_wimp(self):
+    def test_view_as_single_trip_wimp(self) -> None:
         wimp = factories.ParticipantFactory.create(user=self.user)
         trip = factories.TripFactory.create(
             wimp=wimp,

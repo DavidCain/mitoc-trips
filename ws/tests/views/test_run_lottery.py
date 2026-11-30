@@ -19,7 +19,7 @@ class RunTripLotteryViewTest(TestCase):
         resp = self.client.post(f"/trips/{trip.pk}/admin/lottery/")
 
         self.assertEqual(resp.status_code, 200)
-        self.assertIn(b"Must be a leader", resp.content)
+        self.assertIn(b"Must be a trip leader", resp.content)
 
         self.assertEqual(trip.algorithm, "lottery")
 

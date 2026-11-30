@@ -46,7 +46,7 @@ import ws.utils.signups as signup_utils
 from ws import enums, forms, models
 from ws.decorators import group_required, participant_required
 from ws.lottery.run import SingleTripLotteryRunner
-from ws.mixins import TripLeadersOnlyView
+from ws.mixins import CreatorOnlyView, TripLeadersOnlyView
 from ws.templatetags.trip_tags import annotated_for_trip_list
 from ws.utils.dates import is_currently_iap, local_date
 from ws.utils.geardb import outstanding_items
@@ -384,7 +384,7 @@ class CreateTripView(CreateView):
         return super().dispatch(request, *args, **kwargs)
 
 
-class DeleteTripView(DeleteView, TripLeadersOnlyView):
+class DeleteTripView(DeleteView, CreatorOnlyView):
     forbid_modifying_old_trips = True
     model = models.Trip
     success_url = reverse_lazy("trips")
@@ -394,11 +394,6 @@ class DeleteTripView(DeleteView, TripLeadersOnlyView):
         models.ChairApprovalReminder.objects.filter(trip=self.object).delete()
         models.ChairApproval.objects.filter(trip=self.object).delete()
         return super().form_valid(form)
-
-    def get(self, request, *args, **kwargs):
-        """Request is valid, but method is not (use POST)."""
-        messages.warning(self.request, "Use delete button to remove trips.")
-        return redirect(reverse("view_trip", kwargs=self.kwargs))
 
 
 class EditTripView(UpdateView, TripLeadersOnlyView):

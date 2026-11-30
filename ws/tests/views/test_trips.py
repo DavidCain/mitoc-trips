@@ -497,7 +497,9 @@ class EditTripViewTest(TestCase, Helpers):
         )
 
         _edit_resp, soup = self._get(f"/trips/{trip.pk}/edit/")
-        self.assertTrue(soup.find("h2", string="Must be a leader to administrate trip"))
+        self.assertTrue(
+            soup.find("h2", string="Must be a trip leader to administrate trip")
+        )
         self.assertFalse(soup.find("form"))
 
     @freeze_time("2022-01-15 12:25:00 EST")
@@ -694,17 +696,15 @@ class EditTripViewTest(TestCase, Helpers):
 
 
 class DeleteTripViewTest(TestCase, Helpers):
-    def test_cannot_get(self) -> None:
-        """Supporting GET would let attackers embed "images" and such."""
+    def test_get_renders_form(self) -> None:
         participant = factories.ParticipantFactory.create()
         self.client.force_login(participant.user)
 
         trip = factories.TripFactory.create(creator=participant)
 
         resp = self.client.get(f"/trips/{trip.pk}/delete/")
-        self.assertEqual(resp.status_code, 302)
-        assert isinstance(resp, HttpResponseRedirect)
-        self.assertEqual(resp.url, f"/trips/{trip.pk}/")
+        self.assertEqual(resp.status_code, 200)
+        trip.refresh_from_db()  # Trip is not (yet) deleted!
 
     def test_deleting_approved_trip(self) -> None:
         participant = factories.ParticipantFactory.create()
@@ -758,6 +758,32 @@ class DeleteTripViewTest(TestCase, Helpers):
         self.assertEqual(resp.status_code, 200)
         trip.refresh_from_db()
         approval.refresh_from_db()
+
+    def test_chairs_can_delete_old_trips(self) -> None:
+        participant = factories.ParticipantFactory.create()
+        perm_utils.make_chair(participant.user, enums.Activity.CLIMBING)
+        self.client.force_login(participant.user)
+
+        trip = factories.TripFactory.create(
+            program=enums.Program.CLIMBING.value,
+            trip_date=date(2014, 2, 5),
+        )
+        resp = self.client.post(f"/trips/{trip.pk}/delete/")
+        self.assertEqual(resp.status_code, 302)
+        assert isinstance(resp, HttpResponseRedirect)
+        self.assertEqual(resp.url, "/trips/")
+        self.assertFalse(models.Trip.objects.filter(pk=trip.pk).exists())
+
+    def test_leaders_cannot_delete_trip(self) -> None:
+        participant = factories.ParticipantFactory.create()
+        self.client.force_login(participant.user)
+
+        trip = factories.TripFactory.create()
+        trip.leaders.add(participant)
+        resp = self.client.post(f"/trips/{trip.pk}/delete/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn(b"Must be the trip creator", resp.content)
+        trip.refresh_from_db()
 
 
 class SearchTripsViewTest(TestCase):
