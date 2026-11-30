@@ -1,5 +1,5 @@
 {% if form %}
-<dl class="dl-horizontal">
+<dl class="dl-horizontal" data-ng-non-bindable>
   {% for field in form %}
   <dt>{{ field.label }}:</dt>
   <dd>{{ field.value }}</dd>

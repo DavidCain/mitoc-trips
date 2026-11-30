@@ -15,7 +15,7 @@
       {% csrf_token %}
 
       <label for="all_email_addresses">Email addresses associated with your account:</label>
-      <div id="all_email_addresses">
+      <div id="all_email_addresses" data-ng-non-bindable>
         {% for emailaddress in user.emailaddress_set.all %}
         <div class="radio">
           <label for="email_radio_{{forloop.counter}}">

@@ -22,7 +22,7 @@
 
   {% if trip.leaders.count %}
     <h3 title="{{ trip.leaders.all|count_affiliations }}">Leaders ({{ trip.leaders.count }})</h3>
-    <div class="wrapped-emails">
+    <div class="wrapped-emails" data-ng-non-bindable>
       {% for leader in trip.leaders.all %}
         {{ leader.email_addr }}{% if not forloop.last %},{% endif %}
       {% endfor %}
@@ -44,7 +44,7 @@
 
   {% if signups.on_trip %}
     <h3 title="{{ signups.on_trip|count_signup_affiliations}}">Participants ({{ signups.on_trip.count }} / {{ trip.maximum_participants }})</h3>
-    <div class="wrapped-emails">
+    <div class="wrapped-emails" data-ng-non-bindable>
       {% for signup in signups.on_trip %}
         {{ signup.participant.email_addr }}{% if not forloop.last %},{% endif %}
       {% endfor %}

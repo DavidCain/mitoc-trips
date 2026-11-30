@@ -2,7 +2,7 @@
 {# - The leader isn't on the trip as a normal participant #}
 {# - The leader isn't in the collect of trip leaders. #}
 {% if trip.signups_open %}
-  <div class="panel panel-primary">
+  <div class="panel panel-primary" data-ng-non-bindable>
     <div class="panel-heading">
       You signed up as a leader before, but are not currently on the trip.
     </div>
@@ -13,7 +13,7 @@
       {% if existing_leader_signup.notes %}
       <p>
         Signup notes cannot be edited once written, but your original notes are:
-        <p class="text-muted">
+        <p class="text-muted" data-ng-non-bindable>
           {{ existing_leader_signup.notes }}
         </p>
       </p>

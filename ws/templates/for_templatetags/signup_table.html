@@ -13,7 +13,7 @@
       <tr>
         <td>
           {% with signup.participant.lotteryinfo as info %}
-            {{ signup.participant.name }}
+            <span data-ng-non-bindable>{{ signup.participant.name }}</span>
 
             {% if info and info.car_status != "none" %}
               <span class="badge" data-uib-tooltip="{{ info.driver_summary }}">
@@ -33,7 +33,7 @@
         </td>
 
         {% if has_notes %}
-          <td>{{ signup.notes }}</td>
+          <td data-ng-non-bindable>{{ signup.notes }}</td>
         {% endif %}
       </tr>
     {% endfor %}

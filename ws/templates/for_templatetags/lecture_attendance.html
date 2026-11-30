@@ -2,7 +2,7 @@
 {% if attended_lectures %}
   <h3>Lecture Attendance</h3>
   <p>
-    <span class="label label-success">Attended</span>
+    <span class="label label-success" data-ng-non-bindable>Attended</span>
     {% if user_viewing %}
       {# (Helps assure participants their submission went through) #}
       You have
@@ -26,7 +26,7 @@
             <small>(You're on your honor!)</small>
           </p>
         {% else %}
-          <p>{{ participant.name }} has not attended this year's lectures.</p>
+          <p data-ng-non-bindable>{{ participant.name }} has not attended this year's lectures.</p>
           {% if past_attendance %}
             <p>
             Past years' attendance:
@@ -45,7 +45,7 @@
   </form>
 {% else %}
   <h3>Lecture Attendance</h3>
-    <p>
+    <p data-ng-non-bindable>
       <span class="label label-danger">Absent</span>
       {% if user_viewing %}You{% else %}{{ participant.name }}{% endif %} did not attend this year's lectures!
     </p>
