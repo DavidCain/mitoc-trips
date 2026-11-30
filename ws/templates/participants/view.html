@@ -31,8 +31,14 @@
     </div>
     {% if user.is_superuser and participant %}
       <div class="col-sm-4 text-right">
-        <a type="button" class="btn btn-default" href="{% url 'edit_participant' participant.id %}"><i class="fas fa-edit"></i>&nbsp;Edit</a>
-        <delete data-api-slug="participants" data-obj-id="{{ participant.id }}"></delete>
+        <form action="{% url 'delete_participant' participant.pk %}" method="post">
+          {% csrf_token %}
+          <a type="button" class="btn btn-default" href="{% url 'edit_participant' participant.id %}"><i class="fas fa-edit"></i>&nbsp;Edit</a>
+          <button class="btn btn-danger" type="submit">
+            <i class="fas fa-fw fa-trash-alt"></i>&nbsp;
+            Delete
+          </button>
+        </form>
       </div>
     {% endif %}
   </div>
