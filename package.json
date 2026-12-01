@@ -27,7 +27,6 @@
     "jquery": "^3.6.0",
     "jquery-ui": "git+https://github.com/components/jqueryui.git#1.12.1",
     "jquery-ui-touch-punch": "^0.2.3",
-    "lodash": "^4.17.19",
     "ui-select": "^0.16.1"
   }
 }
