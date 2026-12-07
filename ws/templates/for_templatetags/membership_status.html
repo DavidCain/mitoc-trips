@@ -35,16 +35,16 @@
       {% endif %}
   </div>
 
-  {% if membership %}
-    <form action="{% url 'refresh_participant_membership' participant.pk %}?next={{ next_url }}"
-          method="post">
-      {% csrf_token %}
+  <form action="{% url 'refresh_participant_membership' participant.pk %}?next={{ next_url }}"
+        method="post">
+    {% csrf_token %}
+    {% if membership %}
       <small><em>Last updated {{ membership.last_cached|date:datetime_format }}</em></small>
-      {% if status != 'Active' %}
-        <button type="submit" class="btn btn-default btn-xs">Check again?</button>
-      {% endif %}
-    </form>
-  {% endif %}
+    {% endif %}
+    {% if status != 'Active' %}
+      <button type="submit" class="btn btn-default btn-xs">Check again?</button>
+    {% endif %}
+  </form>
 
   {% if personalize %}
     <br>
