@@ -1,6 +1,6 @@
 # We make use of f-strings for advanced formatting.
 # Ignore rules that recommend lazy interpolation
-# ruff: noqa: G004
+# ruff: file-ignore[logging-f-string]
 import logging
 from datetime import date
 from typing import TYPE_CHECKING
@@ -138,7 +138,7 @@ class ParticipantHandler:
         if trip.open_slots >= self.slots_needed:
             self.place_all_on_trip(signup)
             return True
-        if self.is_driver and not trip.open_slots and not self.paired:  # noqa: SIM102
+        if self.is_driver and not trip.open_slots and not self.paired:  # ruff: ignore[collapsible-if]
             # A driver may displace somebody else.
             # At present, we don't allow pairs of drivers to displace 2.
             # TODO: Support the above scenario!

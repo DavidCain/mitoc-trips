@@ -1,5 +1,11 @@
 [tool.ruff.lint]
-select = ["ALL"]
+select = [
+  "ALL",
+
+  # Preview rules
+  "noqa-comments",
+  "rule-codes-in-selectors",
+]
 
 ignore = [
   # Interesting, should perhaps turn on later:
@@ -17,52 +23,52 @@ ignore = [
   "Q",     # flake8-quotes        -- we let the formatter handle quotes.
 
   # Specific rules ignored from checkers I otherwise view as valuable:
-  "ANN001",   # Type annotations are knowingly incomplete.
-  "ANN002",   # Type annotations are knowingly incomplete.
-  "ANN003",   # Type annotations are knowingly incomplete.
-  "ANN201",   # Type annotations are knowingly incomplete.
-  "ANN202",   # Type annotations are knowingly incomplete.
-  "ANN204",   # Type annotations are knowingly incomplete.
-  "ANN205",   # Type annotations are knowingly incomplete.
-  "ANN401",   # Type annotations are knowingly incomplete.
-  "ARG001",   # Unused arguments are common when inheriting with `*args, **kwargs`.
-  "ARG002",   # Unused arguments are common when inheriting with `*args, **kwargs`.
-  "D100",     # Not all public classes need docstrings.
-  "D101",     # Not all public classes need docstrings.
-  "D102",     # Not all public methods need docstrings.
-  "D103",     # Not all public methods need docstrings.
-  "D104",     # Not all packages need docstrings.
-  "D105",     # Not all magic methods need docstrings.
-  "D106",     # Not all public classes need docstrings.
-  "D107",     # Not all `__init__` methods need docstrings.
-  "D400",     # I don't care if summary lines are sentences
-  "D401",     # I don't care how summary lines are conjugated
-  "D415",     # I don't care if summary lines are sentences
-  "N806",     # Function arguments are frequently uppercase in migrations.
-  "PLR2004",  # Tests & simple logic extensively use "magic values"
-  "PT009",    # I intentionally use `unittest`-style tests.
-  "PT019",    # I don't use pytest fixtures.
-  "PT027",    # I don't use pytest.raises
-  "S101",     # Using `assert` is fine (I run with them enabled).
-  "S311",     # I use RNGs but they're not for cryptography purposes.
-  "SIM117",   # Multiple `with` statements can aid readability
-  "TD002",    # This is a solo project -- I authored all the TODOs.
-  "TD003",    # This is a solo project -- I don't track issues.
-  "TRY003",   # I don't mind specifying messages in the exception raise.
+  "unannotated-parameter", # Type annotations are knowingly incomplete.
+  "unannotated-args", # Type annotations are knowingly incomplete.
+  "unannotated-kwargs", # Type annotations are knowingly incomplete.
+  "missing-return-annotation-for-public-function", # Type annotations are knowingly incomplete.
+  "missing-return-annotation-for-private-function", # Type annotations are knowingly incomplete.
+  "missing-return-annotation-for-special-method", # Type annotations are knowingly incomplete.
+  "missing-return-annotation-for-static-method", # Type annotations are knowingly incomplete.
+  "any-type", # Type annotations are knowingly incomplete.
+  "unused-function-parameter", # Unused arguments are common when inheriting with `*args, **kwargs`.
+  "unused-method-parameter", # Unused arguments are common when inheriting with `*args, **kwargs`.
+  "undocumented-public-module", # Not all public classes need docstrings.
+  "undocumented-public-class", # Not all public classes need docstrings.
+  "undocumented-public-method", # Not all public methods need docstrings.
+  "undocumented-public-function", # Not all public methods need docstrings.
+  "undocumented-public-package", # Not all packages need docstrings.
+  "undocumented-magic-method", # Not all magic methods need docstrings.
+  "undocumented-public-nested-class", # Not all public classes need docstrings.
+  "undocumented-public-init", # Not all `__init__` methods need docstrings.
+  "docstring-summary-without-period", # I don't care if summary lines are sentences
+  "non-imperative-docstring-summary", # I don't care how summary lines are conjugated
+  "docstring-summary-without-terminal-punctuation", # I don't care if summary lines are sentences
+  "non-lowercase-variable-in-function", # Function arguments are frequently uppercase in migrations.
+  "magic-value-comparison", # Tests & simple logic extensively use "magic values"
+  "pytest-unittest-assertion", # I intentionally use `unittest`-style tests.
+  "pytest-fixture-parameter-without-value", # I don't use pytest fixtures.
+  "pytest-unittest-raises-assertion", # I don't use pytest.raises
+  "assert", # Using `assert` is fine (I run with them enabled).
+  "suspicious-non-cryptographic-random-usage", # I use RNGs but they're not for cryptography purposes.
+  "multiple-with-statements", # Multiple `with` statements can aid readability
+  "missing-todo-author", # This is a solo project -- I authored all the TODOs.
+  "missing-todo-link", # This is a solo project -- I don't track issues.
+  "raise-exception-with-message", # I don't mind specifying messages in the exception raise.
 
   # Errors which I'll plan to fix soon:
-  "DJ001",    # Avoid nullable charfields
-  "RUF012",   # I should make better use of ClassVar and Final
-  "TC006",    # Runtime casts are broadly fine, especially with builtins
+  "django-nullable-model-string-field", # Avoid nullable charfields
+  "mutable-class-default", # I should make better use of ClassVar and Final
+  "cast-with-unquoted-type", # Runtime casts are broadly fine, especially with builtins
 
   # Errors that conflict with `ruff format`
-  "ISC001",
-  "COM812",   # Formatter manages commas.
-  "E501",     # Formatter manages line length.
+  "single-line-implicit-string-concatenation",
+  "missing-trailing-comma", # Formatter manages commas.
+  "line-too-long", # Formatter manages line length.
 
   # Errors that conflict with *other* rules in their own ruleset
-  "D213",     # Method summaries can go on the first line (conflicts with D212)
-  "D203",     # No blank line before class (conflicts with D211)
+  "multiline-docstring-summary-on-first-line", # Method summaries can go on the first line (conflicts with D212)
+  "incorrect-blank-line-before-class-docstring", # No blank line before class (conflicts with D211)
 ]
 
 # By default, `ruff` will respect `.gitignore`
@@ -135,7 +141,7 @@ test = [
 
 lint = [
   "pylint>=3",
-  "ruff>=0.14",
+  "ruff>=0.17.7",
 ]
 
 mypy = [

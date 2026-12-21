@@ -61,7 +61,7 @@ class LoginTests(TestCase):
         # Make a user with a terrible, very-often breached password
         self.user = factories.UserFactory.create(
             email="hacked@example.com",
-            password="football",  # noqa: S106
+            password="football",  # ruff: ignore[hardcoded-password-argument]
         )
         self.form_data = {"login": "hacked@example.com", "password": "football"}
 
@@ -297,7 +297,7 @@ class PasswordChangeTests(TestCase):
         factories.PasswordQualityFactory.create(participant=par, is_insecure=False)
         # Simulate login (skip the normal login flow)
         self.client.login(email="strong@example.com", password=self.password)
-        new_insecure_password = "letmeinplease"  # noqa: S105
+        new_insecure_password = "letmeinplease"  # ruff: ignore[hardcoded-password-string]
 
         # The form validation will invoke check_password
         with mock.patch.object(api.PwnedPasswords, "check_password") as check_password:

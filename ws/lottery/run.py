@@ -134,7 +134,7 @@ class SingleTripLotteryRunner(LotteryRunner):
         for i, (par, key) in enumerate(ranked_participants, start=1):
             affiliation = par.get_affiliation_display()
             self.logger.info(
-                f"{i:3}. {par.name:{max_len + 3}} ({affiliation}, {key})"  # noqa: G004
+                f"{i:3}. {par.name:{max_len + 3}} ({affiliation}, {key})"  # ruff: ignore[logging-f-string]
             )
 
         self.logger.info(50 * "-")

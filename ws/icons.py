@@ -79,4 +79,4 @@ def for_trip(trip: models.Trip) -> SafeString:
     solid_regular = "far" if icon == "hand-rock" else "fa"
     title = escape(_describe(trip))
     html = f'<i class="{solid_regular} fa-fw fa-{icon}" title="{title}"></i>'
-    return mark_safe(html)  # noqa: S308
+    return mark_safe(html)  # ruff: ignore[suspicious-mark-safe-usage]

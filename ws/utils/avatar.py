@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 def gravatar_url(email: str, size: int = 40) -> str:
     email_bytes = email.encode("utf-8").lower()
-    email_hash = hashlib.md5(email_bytes).hexdigest()  # noqa: S324
+    email_hash = hashlib.md5(email_bytes).hexdigest()  # ruff: ignore[hashlib-insecure-hash-function]
     options = urllib.parse.urlencode({"d": "mm", "s": size, "r": "pg"})
     return f"https://www.gravatar.com/avatar/{email_hash}?{options}"
 

@@ -76,7 +76,7 @@ def simple_fk_update(
         update {table}
            set {col} = %(new_pk)s
          where {col} = %(old_pk)s
-        """,  # noqa: S608
+        """,  # ruff: ignore[suspicious-sql-string-construction]
         {"new_pk": new_pk, "old_pk": old_pk},
     )
 

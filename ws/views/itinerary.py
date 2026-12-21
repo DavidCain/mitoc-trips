@@ -327,7 +327,7 @@ class VersionedChairTripView(DetailView, FormView):
         try:
             enums.Activity(self.kwargs["activity"])
         except ValueError:
-            raise Http404  # noqa: B904
+            raise Http404  # ruff: ignore[raise-without-from-inside-except]
 
         trip = self.get_object()
         if not perm_utils.is_chair(request.user, trip.required_activity_enum()):

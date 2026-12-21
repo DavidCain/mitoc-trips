@@ -121,7 +121,7 @@ class ParticipantEditMixin(TemplateView):
         }
         if not participant:
             par_kwargs["initial"] = {"email": self.user.email}
-        elif (  # noqa: SIM102
+        elif (  # ruff: ignore[collapsible-if]
             participant.affiliation_dated or not participant.info_current
         ):
             # Nulling this out forces the user to consciously choose an accurate value

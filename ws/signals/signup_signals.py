@@ -2,7 +2,7 @@
 
 # Signals are a terrible pattern that I aim to replace eventually.
 # Ruff will complain about the large number of arguments. We can ignore for now.
-# ruff: noqa: PLR0913
+# ruff: file-ignore[too-many-parameters]
 import contextlib
 import logging
 

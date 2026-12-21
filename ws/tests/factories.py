@@ -61,7 +61,7 @@ class UserFactory(BaseFactory):
     username = Sequence(lambda n: f"user{n + 1}")
     email = Sequence(lambda n: f"user{n + 1}@example.com")
     emailaddress = RelatedFactory(EmailAddressFactory, "user")
-    password = "password"  # (Will be hashed & salted by `create_user`)  # noqa: S105
+    password = "password"  # (Will be hashed & salted by `create_user`)  # ruff: ignore[hardcoded-password-string]
 
     @classmethod
     def _create(cls, model_class: type[User], *args: Any, **kwargs: Any) -> Any:

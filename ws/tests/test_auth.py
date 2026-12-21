@@ -12,8 +12,8 @@ from ws.tests.helpers import PermHelpers
 login_required_routes = [
     "all_trips_medical",
     "account_change_password",
-    #'manage_applications',
-    #'manage_trips',
+    # 'manage_applications',
+    # 'manage_trips',
     "participant_lookup",
     "trip_signup",
     "leader_trip_signup",
@@ -50,16 +50,16 @@ class AuthTests(TestCase):
     def setUpTestData(cls) -> None:
         cls.user = factories.UserFactory.create(
             email="fake@example.com",
-            password="password",  # noqa: S106
+            password="password",  # ruff: ignore[hardcoded-password-argument]
         )
 
     def login(self):
         return self.client.login(
             email=self.user.email,
-            password="password",  # noqa: S106
+            password="password",  # ruff: ignore[hardcoded-password-argument]
         )
 
-    def assertProfileRedirectedTo(self, response, desired_page):  # noqa: N802
+    def assertProfileRedirectedTo(self, response, desired_page):  # ruff: ignore[non-lowercase-function-name]
         """Check for edit profile redirect on a given response."""
         self.assertEqual(response.status_code, 302)
 

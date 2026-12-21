@@ -7,4 +7,4 @@ register = template.Library()
 
 @register.filter(name="markdown")
 def markdown_filter(text):
-    return mark_safe(markdown2.markdown(text, safe_mode="escape"))  # noqa: S308
+    return mark_safe(markdown2.markdown(text, safe_mode="escape"))  # ruff: ignore[suspicious-mark-safe-usage]

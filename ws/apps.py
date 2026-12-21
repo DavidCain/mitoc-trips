@@ -8,7 +8,7 @@ class TripsConfig(AppConfig):
     @staticmethod
     def load_signals():
         # pylint: disable=unused-import, unused-variable, import-outside-toplevel
-        from . import signals  # noqa: F401, PLC0415
+        from . import signals  # ruff: ignore[unused-import, import-outside-top-level]
 
     def ready(self):
         self.load_signals()

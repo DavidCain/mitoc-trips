@@ -85,7 +85,7 @@ class DateTimeLocalInput(dj_widgets.DateTimeInput):
     def __init__(
         self,
         attrs=None,
-        format=None,  # pylint:disable=redefined-builtin  # noqa: A002
+        format=None,  # pylint:disable=redefined-builtin  # ruff: ignore[builtin-parameter-shadowing]
     ):
         attrs = attrs or {}
         super().__init__(

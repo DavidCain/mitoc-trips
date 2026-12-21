@@ -26,7 +26,7 @@ STATUS_TO_BOOTSTRAP_LABEL: Mapping[membership_api.Status, str] = MappingProxyTyp
 
 
 @register.inclusion_tag("for_templatetags/membership_status.html")
-def membership_status(  # noqa: PLR0913
+def membership_status(  # ruff: ignore[too-many-parameters]
     next_url: str,
     participant: models.Participant,
     can_link_to_pay_dues: bool,

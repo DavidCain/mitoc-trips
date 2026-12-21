@@ -103,7 +103,7 @@ INSTALLED_APPS = [
 ]
 try:
     # The debug toolbar is always absent in prod, but optional for local development!
-    import debug_toolbar  # pylint: disable=unused-import  # noqa: F401
+    import debug_toolbar  # pylint: disable=unused-import  # ruff: ignore[unused-import]
 except ImportError:
     pass
 else:
@@ -383,10 +383,10 @@ LOGGING = {
 # Optionally, we support per-environment overrides.
 # These are generally more specific than just a single env var.
 if WS_MODE == environments.Mode.TEST:
-    from .conf.test_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # noqa: F403
+    from .conf.test_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # ruff: ignore[star-import]
 elif WS_MODE == environments.Mode.LOCAL:
-    from .conf.local_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # noqa: F403
+    from .conf.local_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # ruff: ignore[star-import]
 elif WS_MODE == environments.Mode.DEPLOYED:
-    from .conf.production_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # noqa: F403
+    from .conf.production_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # ruff: ignore[star-import]
 else:
     assert_never(WS_MODE)

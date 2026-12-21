@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from datetime import date
+from itertools import starmap
 from typing import Any
 
 from django import forms
@@ -682,13 +683,13 @@ class WinterSchoolSettingsForm(forms.ModelForm):
 
 
 # TODO: This should be a class, not a method.
-def LeaderApplicationForm(*args: Any, **kwargs: Any) -> forms.ModelForm:  # noqa: N802
+def LeaderApplicationForm(*args: Any, **kwargs: Any) -> forms.ModelForm:  # ruff: ignore[non-lowercase-function-name]
     """Factory form for applying to be a leader in any activity."""
     activity_enum: enums.Activity = kwargs.pop("activity_enum")
 
     class DynamicActivityForm(forms.ModelForm):
         class Meta:
-            exclude = (  # noqa: DJ006
+            exclude = (  # ruff: ignore[django-exclude-with-model-form]
                 "archived",
                 "year",
                 "participant",
@@ -754,7 +755,7 @@ def amount_choices(
     for label, option in models.Participant.AFFILIATION_CHOICES:
         if isinstance(option, list):
             # The options are a collection of affiliation codes
-            yield label, [include_amount_in_label(*choice) for choice in option]
+            yield label, list(starmap(include_amount_in_label, option))
         else:
             # It's a top-level choice - the label & option are actually switched
             yield include_amount_in_label(label, option)
@@ -777,14 +778,14 @@ class DuesForm(forms.Form):
         initial="membership fees.",
     )
 
-    merchantDefinedData1 = forms.CharField(  # noqa: N815
+    merchantDefinedData1 = forms.CharField(  # ruff: ignore[mixed-case-variable-in-class-scope]
         widget=forms.HiddenInput(), initial=PAYMENT_TYPE
     )
-    merchantDefinedData2 = forms.ChoiceField(  # noqa: N815
+    merchantDefinedData2 = forms.ChoiceField(  # ruff: ignore[mixed-case-variable-in-class-scope]
         required=True, label="Affiliation", choices=list(amount_choices())
     )
-    merchantDefinedData3 = forms.EmailField(required=True, label="Email")  # noqa: N815
-    merchantDefinedData4 = forms.CharField(  # noqa: N815
+    merchantDefinedData3 = forms.EmailField(required=True, label="Email")  # ruff: ignore[mixed-case-variable-in-class-scope]
+    merchantDefinedData4 = forms.CharField(  # ruff: ignore[mixed-case-variable-in-class-scope]
         required=True,
         label="Full name",
         widget=forms.TextInput(

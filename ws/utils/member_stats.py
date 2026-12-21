@@ -125,7 +125,7 @@ def fetch_geardb_stats_for_all_members(
 
     if (
         # assert_never() will not work with `in`!
-        cache_strategy == CacheStrategy.BYPASS  # noqa: PLR1714
+        cache_strategy == CacheStrategy.BYPASS  # ruff: ignore[repeated-equality-comparison]
         or cache_strategy == CacheStrategy.FETCH_IF_STALE_SYNCHRONOUS
     ):
         # Run synchronously, will block the process for up to 5 seconds!

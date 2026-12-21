@@ -41,7 +41,7 @@ class LotteryPairingViewTests(TestCase):
 
         # No lottery information is saved
         with self.assertRaises(models.LotteryInfo.DoesNotExist):
-            par.lotteryinfo  # pylint: disable=pointless-statement  # noqa: B018
+            par.lotteryinfo  # pylint: disable=pointless-statement  # ruff: ignore[useless-expression]
 
     def test_can_change_pairing(self):
         """Participants can change their pairing choices."""
@@ -586,8 +586,8 @@ class EmailUnsubscribeTest(TestCase):
         par = factories.ParticipantFactory.create(
             pk=2348971, send_membership_reminder=True
         )
-        token = "eyJwayI6MjM0ODk3MSwiZW1haWxzIjpbMF19:1mvjFY:KR-_sCXU64PeJjRtce4KeNr6gBACxl1QX50WzVgQQZ8"  # noqa: S105
-        with self.settings(UNSUBSCRIBE_SECRET_KEY="sooper-secret"):  # noqa: S106
+        token = "eyJwayI6MjM0ODk3MSwiZW1haWxzIjpbMF19:1mvjFY:KR-_sCXU64PeJjRtce4KeNr6gBACxl1QX50WzVgQQZ8"  # ruff: ignore[hardcoded-password-string]
+        with self.settings(UNSUBSCRIBE_SECRET_KEY="sooper-secret"):  # ruff: ignore[hardcoded-password-argument]
             with self._spy_on_add_message() as add_message:
                 soup = self._get(f"/preferences/email/unsubscribe/{token}/")
 

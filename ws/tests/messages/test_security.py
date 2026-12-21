@@ -60,11 +60,11 @@ class WarnIfPasswordInsecureTests(MessagesTestCase):
         # Use the test client, since RequestFactory can't handle messages
         user = UserFactory.create(
             email="fake@example.com",
-            password="password",  # noqa: S106
+            password="password",  # ruff: ignore[hardcoded-password-argument]
         )
         par = ParticipantFactory.create(email="fake@example.com", user=user)
         PasswordQualityFactory.create(participant=par, is_insecure=True)
-        self.client.login(email=user.email, password="password")  # noqa: S106
+        self.client.login(email=user.email, password="password")  # ruff: ignore[hardcoded-password-argument]
 
         with self._mock_info() as info, self._mock_add_message(True) as add_message:
             # Loading any page will invoke the security messages

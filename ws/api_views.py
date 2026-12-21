@@ -204,7 +204,7 @@ class AdminTripSignupsView(
         # Return unevaluated QuerySet objects (allows update() and all() calls)
         keep_on_trip = (
             trip.signup_set.filter(pk__in=normal_signups)
-            .extra(  # noqa: S610
+            .extra(  # ruff: ignore[django-extra]
                 select={"ordering": f"case {ordering} end"},
                 order_by=("ordering",),
             )

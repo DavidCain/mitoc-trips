@@ -1,1 +1,1 @@
-from . import auth_signals, signup_signals  # noqa: F401
+from . import auth_signals, signup_signals  # ruff: ignore[unused-import]

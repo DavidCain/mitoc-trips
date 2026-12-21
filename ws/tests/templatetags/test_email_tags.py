@@ -49,7 +49,7 @@ class EmailTagsTests(TestCase):
                 f"<https://mitoc-trips.mit.edu/trips/{trip.pk}/>",
                 "Sunday, December 14",
                 "Program: Winter (outside IAP)",
-                #'Type: None',  # Omitted because it's not terribly helpful.
+                # 'Type: None',  # Omitted because it's not terribly helpful.
                 "Terrain level: C",
                 "Difficulty rating: Advanced",
                 "Prerequisites: Comfort with rough terrain",
@@ -79,7 +79,7 @@ class EmailTagsTests(TestCase):
                 "=======================",
                 f"<https://mitoc-trips.mit.edu/trips/{trip.pk}/>",
                 "Sunday, December 14",
-                #'Program: None',  # Omitted because it's not terribly helpful.
+                # 'Program: None',  # Omitted because it's not terribly helpful.
                 "Type: Other",
                 # 'Terrain level: ...',  # Omitted because this isn't a WS trip.
                 "Difficulty rating: Advanced",

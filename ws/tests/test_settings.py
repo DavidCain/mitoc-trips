@@ -37,11 +37,11 @@ class SettingsTests(unittest.TestCase):
         """
         # pylint: disable=import-outside-toplevel
         if "local_settings" in name:
-            from ws.conf import local_settings  # noqa: PLC0415
+            from ws.conf import local_settings  # ruff: ignore[import-outside-top-level]
 
             reload(local_settings)
         elif "production_settings" in name:
-            from ws.conf import production_settings  # noqa: PLC0415
+            from ws.conf import production_settings  # ruff: ignore[import-outside-top-level]
 
             reload(production_settings)
 

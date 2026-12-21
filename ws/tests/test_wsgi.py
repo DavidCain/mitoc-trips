@@ -11,7 +11,7 @@ class WsgiTest(unittest.TestCase):
         with mock.patch.object(
             core.wsgi, "get_wsgi_application", wraps=core.wsgi.get_wsgi_application
         ) as get_app:
-            from ws import (  # pylint: disable=import-outside-toplevel  # noqa: PLC0415
+            from ws import (  # pylint: disable=import-outside-toplevel  # ruff: ignore[import-outside-top-level]
                 wsgi,
             )
 

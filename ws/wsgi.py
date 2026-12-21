@@ -10,7 +10,7 @@ import os
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ws.settings")
 
-from django.core.wsgi import get_wsgi_application  # noqa: I001
+from django.core.wsgi import get_wsgi_application  # ruff: ignore[unsorted-imports]
 
 
 application = get_wsgi_application()

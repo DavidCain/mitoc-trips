@@ -60,7 +60,7 @@ class ScrambleTest(unittest.TestCase):
     def tearDown(self) -> None:
         general_tags.SCRAMBLER.seed(time.time())  # Don't leak seed to other tests
 
-    def assertScrambles(self, raw: str, scrambled: str) -> None:  # noqa: N802
+    def assertScrambles(self, raw: str, scrambled: str) -> None:  # ruff: ignore[non-lowercase-function-name]
         self.assertEqual(
             general_tags.scramble(raw),
             scrambled,
