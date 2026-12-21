@@ -3,7 +3,6 @@ from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 import allauth.account.models as account_models
-import factory
 import factory.fuzzy
 from django.contrib.auth.models import User
 from factory.declarations import (

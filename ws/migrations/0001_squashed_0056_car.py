@@ -3,7 +3,6 @@
 import django.contrib.postgres.indexes
 import django.contrib.postgres.search
 import django.core.validators
-import django.db.migrations.operations.special
 import django.db.models.deletion
 import django.utils.timezone
 import phonenumber_field.modelfields

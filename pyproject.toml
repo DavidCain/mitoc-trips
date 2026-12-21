@@ -1,7 +1,7 @@
-[tool.ruff]
-lint.select = ["ALL"]
+[tool.ruff.lint]
+select = ["ALL"]
 
-lint.ignore = [
+ignore = [
   # Interesting, should perhaps turn on later:
   "FBT",  # flake8-boolean-trap
   "FLY",  # flynt
@@ -73,8 +73,10 @@ exclude = [
   "static/",
 ]
 
-lint.fixable = ["ALL"]
-lint.unfixable = []
+fixable = ["ALL"]
+unfixable = []
+preview = true
+explicit-preview-rules = true
 
 [tool.ruff.lint.flake8-self]
 ignore-names = [
