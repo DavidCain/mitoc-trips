@@ -99,7 +99,6 @@ INSTALLED_APPS = [
     "crispy_bootstrap3",
     "pipeline",
     "ws.apps.TripsConfig",
-    "corsheaders",
 ]
 try:
     # The debug toolbar is always absent in prod, but optional for local development!
@@ -143,7 +142,6 @@ DATABASES = {
 
 
 MIDDLEWARE = [
-    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

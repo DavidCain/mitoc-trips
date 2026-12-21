@@ -21,9 +21,6 @@ EMAIL_USE_SSL = True  # Use Implicit TLS, encrypted immediately on connection
 EMAIL_HOST_USER = os.environ["SES_USER"]
 EMAIL_HOST_PASSWORD = os.environ["SES_PASSWORD"]
 
-CORS_ORIGIN_WHITELIST = ("https://mitoc.mit.edu",)
-CORS_ALLOW_METHODS = ("GET",)
-
 # (Django defaults, for now)
 # Consider using Argon2 eventually: https://docs.djangoproject.com/en/2.2/topics/auth/passwords/)
 PASSWORD_HASHERS = [

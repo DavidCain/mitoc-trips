@@ -15,10 +15,6 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-CORS_ORIGIN_WHITELIST = ("https://mitoc.mit.edu",)
-CORS_ALLOW_METHODS = ("GET",)
-
-
 # Tell Celery to only attempt once, then immediately give up.
 # This makes tests faster
 CELERY_BROKER_TRANSPORT_OPTIONS: dict[str, Any] = {"max_retries": 0}
