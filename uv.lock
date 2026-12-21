@@ -1433,7 +1433,6 @@ dependencies = [
     { name = "pyjwt" },
     { name = "requests" },
     { name = "sentry-sdk" },
-    { name = "setuptools" },
 ]
 
 [package.dev-dependencies]
@@ -1484,7 +1483,6 @@ requires-dist = [
     { name = "pyjwt", specifier = ">=2" },
     { name = "requests", specifier = ">=2.34" },
     { name = "sentry-sdk" },
-    { name = "setuptools" },
 ]
 
 [package.metadata.requires-dev]

@@ -124,7 +124,6 @@ dependencies = [
   "pyjwt>=2",  # 2.0.0 changed the return type of `jwt.encode()`
   "requests>=2.34",
   "sentry-sdk",
-  "setuptools",
 ]
 
 [dependency-groups]
