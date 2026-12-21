@@ -114,7 +114,7 @@ dependencies = [
   "psycopg2",
   "pwned-passwords-django",
   "pyjwt>=2",  # 2.0.0 changed the return type of `jwt.encode()`
-  "requests",
+  "requests>=2.34",
   "sentry-sdk",
   "setuptools",
 ]
@@ -143,7 +143,6 @@ mypy = [
   "mypy",
   "types-certifi",
   "types-cryptography",
-  "types-requests",
 ]
 
 # Dependencies helpful for local development, not used otherwise

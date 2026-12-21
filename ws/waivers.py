@@ -1,6 +1,6 @@
 import logging
 import time
-from typing import Any, Final, NamedTuple, TypedDict, cast
+from typing import Final, NamedTuple, TypedDict, cast
 
 import jwt
 import requests
@@ -104,7 +104,12 @@ def get_base_url() -> str:
     return f"https://{settings.DOCUSIGN_HOST}/restapi/v2.1/accounts/{settings.DOCUSIGN_API_ACCOUNT_ID}"
 
 
-DocusignTabs = dict[str, list[dict[str, Any]]]
+type Tab = dict[str, str | bool | list[dict[str, str | bool]]]
+
+
+class DocusignTabs(TypedDict):
+    textTabs: list[Tab]
+    radioGroupTabs: list[Tab]
 
 
 def prefilled_tabs(participant: models.Participant) -> DocusignTabs:
@@ -202,16 +207,18 @@ def _sign_embedded(
     configured for use with a template, and has a 'clientUserId' assigned.
     """
     recipient_url = f"{get_base_url()}/envelopes/{envelope_id}/views/recipient"
-    user = {
-        "userName": releasor_dict["name"],
-        "email": releasor_dict["email"],
-        "clientUserId": releasor_dict["clientUserId"],
-        "authenticationMethod": "email",
-        "returnUrl": "https://mitoc-trips.mit.edu",
-    }
     # Fetch a URL that can be used to sign the waiver (expires in 5 minutes)
     redir_url = requests.post(
-        recipient_url, json=user, headers=get_headers(access_token), timeout=10
+        recipient_url,
+        json={
+            "userName": releasor_dict["name"],
+            "email": releasor_dict["email"],
+            "clientUserId": releasor_dict["clientUserId"],
+            "authenticationMethod": "email",
+            "returnUrl": "https://mitoc-trips.mit.edu",
+        },
+        headers=get_headers(access_token),
+        timeout=10,
     )
     redir_url.raise_for_status()
     return cast(str, redir_url.json()["url"])
@@ -244,14 +251,6 @@ def initiate_waiver(
     roles = get_roles(releasor, participant, guardian)
     releasor_dict = roles[0]
 
-    # Create a new envelope. By default, this results in an email to each role
-    new_env = {
-        "status": "sent",
-        "templateId": settings.DOCUSIGN_WAIVER_TEMPLATE_ID,
-        "templateRoles": roles,
-        "eventNotification": settings.DOCUSIGN_EVENT_NOTIFICATION,
-    }
-
     # If their email is already known to us & authenticated, sign right away
     # (to do embedded signing, we must define user ID at envelope creation)
     if participant:
@@ -259,7 +258,15 @@ def initiate_waiver(
 
     env = requests.post(
         f"{get_base_url()}/envelopes",
-        json=new_env,
+        # Create a new envelope. By default, this results in an email to each role
+        json={
+            "status": "sent",
+            "templateId": settings.DOCUSIGN_WAIVER_TEMPLATE_ID,
+            # We know that this TypedDict has *only* JSON-serializable keys.
+            # But mypy/requests can't translate to prove that statically.
+            "templateRoles": roles,  # type: ignore[dict-item]
+            "eventNotification": settings.DOCUSIGN_EVENT_NOTIFICATION,
+        },
         headers=get_headers(access_token),
         timeout=10,
     )

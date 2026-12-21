@@ -244,7 +244,7 @@ DOCUSIGN_RSA_PRIVATE_KEY = (
 # The "Template" of the document that's to be signed
 DOCUSIGN_WAIVER_TEMPLATE_ID = os.environ["DOCUSIGN_WAIVER_TEMPLATE_ID"]
 # Hit endpoints when we successfully complete a waiver
-DOCUSIGN_EVENT_NOTIFICATION = {
+DOCUSIGN_EVENT_NOTIFICATION: dict[str, str | list[dict[str, str]]] = {
     "url": "https://docusign.mitoc.org/members/waiver",
     "loggingEnabled": "true",
     "requireAcknowledgment": "true",
