@@ -55,7 +55,7 @@ NODE_MODULES = os.path.join(BASE_DIR, "node_modules")
 STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "static")
 
-STORAGE = {
+STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
@@ -63,8 +63,6 @@ STORAGE = {
         "BACKEND": "ws.storage.ManifestStorage",
     },
 }
-# This setting is still required to make django-pipeline work...
-STATICFILES_STORAGE = "ws.storage.ManifestStorage"
 
 STATICFILES_DIRS = [
     # For the legacy frontend, just put all the files directly in static root
