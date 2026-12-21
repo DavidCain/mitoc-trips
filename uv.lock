@@ -522,12 +522,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-smtp-ssl"
-version = "1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b9/30/ac1225fe468a66a4899804ab84c3f327f8c03e98939ae1105a6cd0dd4374/django-smtp-ssl-1.0.zip", hash = "sha256:282863d5905e03686b6555ac788aa732842695d6f9cf1dcfa66d898abb7565d0", size = 1427, upload-time = "2011-12-01T18:32:35.381Z" }
-
-[[package]]
 name = "django-stubs"
 version = "5.2.9"
 source = { registry = "https://pypi.org/simple" }
@@ -1442,7 +1436,6 @@ dependencies = [
     { name = "django-crispy-forms" },
     { name = "django-phonenumber-field", extra = ["phonenumberslite"] },
     { name = "django-pipeline" },
-    { name = "django-smtp-ssl" },
     { name = "gunicorn" },
     { name = "markdown2" },
     { name = "mitoc-const" },
@@ -1495,7 +1488,6 @@ requires-dist = [
     { name = "django-crispy-forms" },
     { name = "django-phonenumber-field", extras = ["phonenumberslite"] },
     { name = "django-pipeline" },
-    { name = "django-smtp-ssl" },
     { name = "gunicorn" },
     { name = "markdown2" },
     { name = "mitoc-const", specifier = ">=1.0.0" },

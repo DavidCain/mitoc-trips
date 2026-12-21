@@ -106,7 +106,6 @@ dependencies = [
   "django-crispy-forms",
   "django-phonenumber-field[phonenumberslite]",
   "django-pipeline",
-  "django-smtp-ssl",
   "django>=5.2,<6",
   "gunicorn",
   "markdown2",

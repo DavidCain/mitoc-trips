@@ -1070,17 +1070,6 @@ wheel = "*"
 testing = ["coveralls", "django", "tox", "wheel"]
 
 [[package]]
-name = "django-smtp-ssl"
-version = "1.0"
-description = "SMTP SSL email backend for Django"
-optional = false
-python-versions = "*"
-groups = ["main"]
-files = [
-    {file = "django-smtp-ssl-1.0.zip", hash = "sha256:282863d5905e03686b6555ac788aa732842695d6f9cf1dcfa66d898abb7565d0"},
-]
-
-[[package]]
 name = "django-stubs"
 version = "5.2.9"
 description = "Mypy stubs for Django"
@@ -2921,4 +2910,4 @@ packaging = ">=24.0"
 [metadata]
 lock-version = "2.1"
 python-versions = "~=3.12.16"
-content-hash = "7271059de583e847656beba49b4cfa293d70bcc6edf1364dd33703833e72c67f"
+content-hash = "c2bd7206275a821daddcbf0a0e9f28feffa2e1513e4a4d24770b058d79b6821d"
