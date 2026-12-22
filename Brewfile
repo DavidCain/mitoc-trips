@@ -3,8 +3,8 @@
 brew "asdf"
 brew "direnv"
 
-# TODO: Upgrade to newer Postgres once we upgrade RDS
-brew "postgresql@14", start_service: true
+# Reflects version running in RDS
+brew "postgresql@18", start_service: true
 
 # Only necessary for Docker-based development
 # ===========================================
