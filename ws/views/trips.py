@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlencode
 
+from django import forms as django_forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.postgres.search import SearchQuery, SearchRank
@@ -389,7 +390,7 @@ class DeleteTripView(DeleteView, CreatorOnlyView):
     model = models.Trip
     success_url = reverse_lazy("trips")
 
-    def form_valid(self, form: forms.TripForm) -> HttpResponse:
+    def form_valid(self, form: django_forms.Form) -> HttpResponse:
         # We don't need to retain records of old chair approval
         models.ChairApprovalReminder.objects.filter(trip=self.object).delete()
         models.ChairApproval.objects.filter(trip=self.object).delete()
@@ -477,7 +478,8 @@ class EditTripView(UpdateView, TripLeadersOnlyView):
             ]
         )
 
-    def form_valid(self, form: forms.TripForm) -> HttpResponse:
+    def form_valid(self, form: django_forms.ModelForm) -> HttpResponse:
+        assert isinstance(form, forms.TripForm)
         self._ignore_leaders_if_unchanged(form)
 
         trip = form.save(commit=False)

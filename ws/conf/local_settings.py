@@ -11,7 +11,9 @@ from typing import Any
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+MAILERS: dict[str, dict[str, str | dict[str, bool | str]]] = {
+    "default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}
+}
 
 # Don't send emails to verify email addresses (rapid account creation)
 ACCOUNT_EMAIL_VERIFICATION = "none"

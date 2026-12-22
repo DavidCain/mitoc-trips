@@ -113,7 +113,7 @@ dependencies = [
   "django-crispy-forms",
   "django-phonenumber-field[phonenumberslite]",
   "django-pipeline",
-  "django>=5.2,<6",
+  "django>=6.1,<2028",
   "gunicorn",
   "markdown2",
   "mitoc-const>=1.0.0",  # (1.0.0 includes type hints)
@@ -144,7 +144,7 @@ lint = [
 
 mypy = [
   "celery-types",
-  "django-stubs>=5.2,<6",
+  "django-stubs>=6.1,<2028",
   "django-stubs-ext",
   "mypy",
   "types-certifi",

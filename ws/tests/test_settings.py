@@ -72,7 +72,8 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(settings.ALLOWED_HOSTS, ["*"])  # For ease of development
         self.assertEqual(settings.ACCOUNT_EMAIL_VERIFICATION, "none")
         self.assertEqual(
-            settings.EMAIL_BACKEND, "django.core.mail.backends.console.EmailBackend"
+            settings.MAILERS,
+            {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}},
         )
 
     def test_local_development_with_debug_toolbar(self):

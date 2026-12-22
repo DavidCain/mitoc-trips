@@ -14,12 +14,17 @@ ADMINS = (("David Cain", "davidjosephcain@gmail.com"),)
 
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "email-smtp.us-east-1.amazonaws.com"
-EMAIL_PORT = 465
-EMAIL_USE_SSL = True  # Use Implicit TLS, encrypted immediately on connection
-EMAIL_HOST_USER = os.environ["SES_USER"]
-EMAIL_HOST_PASSWORD = os.environ["SES_PASSWORD"]
+MAILERS: dict[str, dict[str, str | dict[str, bool | str]]] = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "email-smtp.us-east-1.amazonaws.com",
+            "use_tls": True,
+            "username": os.environ["SES_USER"],
+            "password": os.environ["SES_PASSWORD"],
+        },
+    },
+}
 
 # (Django defaults, for now)
 # Consider using Argon2 eventually: https://docs.djangoproject.com/en/2.2/topics/auth/passwords/)

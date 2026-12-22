@@ -13,7 +13,9 @@ ADMINS = (("David Cain", "davidjosephcain@gmail.com"),)
 
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+MAILERS: dict[str, dict[str, str | dict[str, bool | str]]] = {
+    "default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}
+}
 
 # Tell Celery to only attempt once, then immediately give up.
 # This makes tests faster
