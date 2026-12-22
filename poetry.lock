@@ -2879,4 +2879,4 @@ packaging = ">=24.0"
 [metadata]
 lock-version = "2.1"
 python-versions = "~=3.12.16"
-content-hash = "a3481e7b9ca24bfb2299593f16fd108f48c9aed11ce743e2bc4836c44b106bfa"
+content-hash = "56ab4d3bd4d80ad0fcfe5575f4926fb39f5973c09009228a3413eb5e2cc3bc12"

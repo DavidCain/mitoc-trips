@@ -373,6 +373,7 @@ LOGGING = {
         }
     },
     "loggers": {
+        "allauth": {"handlers": ["file"], "level": "INFO", "propagate": True},
         "django": {"handlers": ["file"], "level": "ERROR", "propagate": True},
         "ws": {"handlers": ["file"], "level": "INFO", "propagate": True},
     },
