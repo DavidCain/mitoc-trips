@@ -21,7 +21,7 @@ def _upcoming_trips_lacking_approval(trips: list[models.Trip]) -> list[models.Tr
     today = date_utils.local_date()
     already_approved_trip_ids = {
         approval.trip_id
-        for approval in models.ChairApproval.objects.filter(trip_id__in=trips)
+        for approval in models.ChairApproval.objects.filter(trip__in=trips)
     }
     return [
         trip
@@ -89,7 +89,7 @@ def _trips_without_similar_reminders(
         return ReminderIsSent(activity_enum, trip.info_id is not None)
 
     for reminder in models.ChairApprovalReminder.objects.filter(
-        trip_id__in=trips
+        trip__in=trips
     ).select_related("trip"):
         reminders_sent_per_trip.setdefault(reminder.trip, []).append(
             ReminderIsSent(enums.Activity(reminder.activity), reminder.had_trip_info)

@@ -357,7 +357,7 @@ class WinterSchoolParticipantHandler(ParticipantHandler):
             # TODO (Django 2): Exclude reciprocally-paired participants where both are signed up.
             # These participants cannot bump.
             # This is simpler in Django 2 (see `annotate_reciprocally_paired()`)
-        ).exclude(participant_id__in=self.to_be_placed)
+        ).exclude(participant__in=self.to_be_placed)
 
         return any(
             not self.runner.handled(signup.participant) for signup in driver_signups
