@@ -13,6 +13,7 @@ if os.getenv("EC2_IP"):
 ADMINS = (("David Cain", "davidjosephcain@gmail.com"),)
 
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ALLAUTH_TRUSTED_PROXY_COUNT = 1  # nginx is our proxy!
 
 MAILERS: dict[str, dict[str, str | dict[str, bool | str]]] = {
     "default": {

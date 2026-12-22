@@ -134,7 +134,7 @@ class CheckIfPwnedOnLoginView(LoginView):
                 "If you use this password on any other sites, we recommend changing it immediately.",
             )
 
-    def form_valid(self, form):
+    def form_valid(self, form: LoginForm) -> HttpResponse:
         times_password_breached, response = self._form_valid_perform_login(form)
         self._post_login_update_password_validity(times_password_breached)
 
