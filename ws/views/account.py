@@ -4,12 +4,11 @@ import logging
 from urllib.parse import urlencode
 
 from allauth.account.forms import LoginForm
+from allauth.account.utils import get_next_redirect_url
 from allauth.account.views import LoginView, PasswordChangeView
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.urls import reverse
-from django.utils.decorators import method_decorator
 
 from ws import models
 from ws.auth import times_seen_in_hibp
@@ -21,8 +20,8 @@ logger = logging.getLogger(__name__)
 class CustomPasswordChangeView(PasswordChangeView):
     """Custom password change view that makes two key changes:
 
-    1. Redirects to login immediately after changing password
-       (prevents an endless loop inherent in django-allaauth)
+    1. Redirects to the next URL *or* home immediately after changing password.
+       (staying on the same change password page is pointless UX)
     2. Marks password as "not pwned" since validation has passed
         - It's possible that the API was down at the time, and we had to fall
           back to using Django's password validator instead. However, it's still
@@ -31,13 +30,10 @@ class CustomPasswordChangeView(PasswordChangeView):
             - We will perform another check on the next login
     """
 
-    @method_decorator(login_required)
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
-
-    @property
-    def success_url(self):
-        return reverse("account_login")
+    # By default, we should honor `next`, otherwise do *not* just stay on the form.
+    # (Alternative to defining custom adapter, overriding `get_password_change_redirect_url`)
+    def get_default_success_url(self) -> str:
+        return reverse("home")
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -59,11 +55,11 @@ class CheckIfPwnedOnLoginView(LoginView):
     """Whenever users log in, we should check that their password has not been compromised.
 
     There are two reasons to perform this check:
-    - Because passwords are salted & hashed, we have no way of knowing either
-      users' raw passwords (or their hashes). Login is the only time we can check
-      that passwords are secure.
-    - It's possible that a user's password was recently added to the database
-      of breached passwords - we should check on every login.
+    1. Because passwords are salted & hashed, we have no way of knowing either
+       users' raw passwords (or their hashes). Login is the only time we can
+       check that passwords are secure.
+    2. It's possible that a user's password was recently added to the database
+       of breached passwords - we should check on every login.
     """
 
     def _form_valid_perform_login(
@@ -83,7 +79,7 @@ class CheckIfPwnedOnLoginView(LoginView):
             change_password_url = reverse("account_change_password")
 
             # Make sure we preserve the original redirect, if there was one
-            next_url = self.request.GET.get("next")
+            next_url = get_next_redirect_url(self.request, self.redirect_field_name)
             if next_url:
                 change_password_url += "?" + urlencode({"next": next_url})
             response = form.login(self.request, redirect_url=change_password_url)
@@ -99,8 +95,8 @@ class CheckIfPwnedOnLoginView(LoginView):
         """After form.login has been invoked, handle password being breached or not.
 
         This method exists to serve two types of users:
-        - those who have a corresponding Participant model (most active users)
-        - those who have only a user record (signed up, never finished registration)
+        1. those who have a corresponding Participant model (most active users)
+        2. those who have only a user record (signed up, never finished registration)
         """
         user = self.request.user
         assert user, "Method should be invoked *after* user login."

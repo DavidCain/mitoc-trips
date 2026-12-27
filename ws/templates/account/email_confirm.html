@@ -15,6 +15,7 @@
 
     <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
       {% csrf_token %}
+      {{ redirect_field }}
       <button type="submit">Confirm</button>
     </form>
 

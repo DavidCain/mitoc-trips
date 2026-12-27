@@ -285,7 +285,7 @@ class PasswordChangeTests(TestCase):
             response = self._change_password(new_password)
 
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.url, "/accounts/login/")
+        self.assertEqual(response.url, "/")
         check_password.assert_called_once_with(new_password)
 
         # There is no participant record for the user

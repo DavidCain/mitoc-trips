@@ -13,6 +13,7 @@
 
     <form action="{% url 'account_email' %}" class="well" method="post">
       {% csrf_token %}
+      {{ redirect_field }}
 
       <label for="all_email_addresses">Email addresses associated with your account:</label>
       <div id="all_email_addresses" data-ng-non-bindable>

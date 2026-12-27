@@ -37,6 +37,7 @@
   <div class="col-sm-6">
     <form novalidate method="POST" action="{% provider_login_url 'google' %}">
       {% csrf_token %}
+      {{ redirect_field }}
       <button class="btn btn-default google-login" type="submit">
         Sign in with Google
       </button>
@@ -59,12 +60,9 @@
   <div class="col-sm-6">
     <form class="login" method="POST" action="{% url 'account_login' %}">
       {% csrf_token %}
+      {{ redirect_field }}
       {{ form|crispy }}
       <input class="btn btn-primary" type="submit" value="Log In" />
-
-      {% if redirect_field_value %}
-        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
-      {% endif %}
     </form>
   </div>
 </div>

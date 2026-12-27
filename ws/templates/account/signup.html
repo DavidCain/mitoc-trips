@@ -15,11 +15,9 @@
   <div class="col-sm-6">
     <form id="signup_form" method="post" action="{% url 'account_signup' %}">
       {% csrf_token %}
+      {{ redirect_field }}
       {{ form|crispy }}
       <input class="btn btn-primary" type="submit" value="Sign up" />
-      {% if redirect_field_value %}
-        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
-      {% endif %}
     </form>
   </div>
 </div>

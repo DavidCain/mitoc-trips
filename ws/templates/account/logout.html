@@ -12,6 +12,7 @@
   <div class="col-sm-6">
     <form novalidate method="POST" action="">
       {% csrf_token %}
+      {{ redirect_field }}
       <button class="btn btn-primary" type="submit">
           Log out
       </button>
