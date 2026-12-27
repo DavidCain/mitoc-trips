@@ -122,7 +122,7 @@ dependencies = [
   "pwned-passwords-django",
   "pyjwt>=2",  # 2.0.0 changed the return type of `jwt.encode()`
   "requests>=2.34",
-  "sentry-sdk",
+  "sentry-sdk<3", # Version 3 is a major rewrite, upgrade carefully
 ]
 
 [dependency-groups]
