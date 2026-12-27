@@ -6,6 +6,7 @@ from unittest import mock
 import sentry_sdk
 from sentry_sdk.integrations.celery import CeleryIntegration
 from sentry_sdk.integrations.django import DjangoIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 from ws import settings
 
@@ -139,11 +140,15 @@ class SettingsTests(unittest.TestCase):
             with mock.patch.object(sentry_sdk, "init") as init_sentry:
                 self._fresh_settings_load()
         init_sentry.assert_called_once_with(
-            fake_dsn,
-            integrations=[mock.ANY, mock.ANY],  # Django & Celery, checked separately
-            send_default_pii=True,
+            dsn=fake_dsn,
+            integrations=[
+                mock.ANY,  # (Django)
+                mock.ANY,  # (Celery)
+                mock.ANY,  # (Logging)
+            ],
         )
         integrations = init_sentry.call_args_list[0][1]["integrations"]
 
         self.assertTrue(isinstance(integrations[0], DjangoIntegration))
         self.assertTrue(isinstance(integrations[1], CeleryIntegration))
+        self.assertTrue(isinstance(integrations[2], LoggingIntegration))

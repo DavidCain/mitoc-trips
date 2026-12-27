@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 from typing import assert_never
@@ -5,6 +6,7 @@ from typing import assert_never
 import sentry_sdk
 from sentry_sdk.integrations.celery import CeleryIntegration
 from sentry_sdk.integrations.django import DjangoIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 from ws.conf import environments
 
@@ -21,12 +23,18 @@ if os.environ.get("WS_DJANGO_LOCAL"):
 # Configure Sentry right away so that any other errors are captured!
 # TODO: This should probably be done at worker startup instead...
 if os.environ["SENTRY_DSN"]:
-    # See: https://docs.sentry.io/platforms/python/django/
-    sentry_sdk.init(  # pylint: disable=abstract-class-instantiated
-        os.environ["SENTRY_DSN"],
-        integrations=[DjangoIntegration(), CeleryIntegration()],
-        # This attaches basic user data to the event
-        send_default_pii=True,
+    # See: https://docs.sentry.io/platforms/python/integrations/django/
+    sentry_sdk.init(
+        dsn=os.environ["SENTRY_DSN"],
+        integrations=[
+            # Might as well be explicit; these aren't explicited needed in v3.
+            DjangoIntegration(),
+            CeleryIntegration(),
+            # Be sure to consider logged errors as Sentry issues
+            # (on v2, this was the default!)
+            # https://docs.sentry.io/platforms/python/integrations/logging/
+            LoggingIntegration(event_level=logging.ERROR),
+        ],
     )
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
