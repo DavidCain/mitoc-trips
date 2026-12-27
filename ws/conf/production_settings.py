@@ -26,11 +26,10 @@ MAILERS: dict[str, dict[str, str | dict[str, bool | str]]] = {
     },
 }
 
-# (Django defaults, for now)
-# Consider using Argon2 eventually: https://docs.djangoproject.com/en/2.2/topics/auth/passwords/)
 PASSWORD_HASHERS = [
+    # FIPS-140 compliant, sensible enough for our application.
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
-    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
-    "django.contrib.auth.hashers.Argon2PasswordHasher",
-    "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    # When switching to containerized deployment, consider making this first:
+    # Requires the `argon2` extra for Django. RAM intensive.
+    # "django.contrib.auth.hashers.Argon2PasswordHasher",
 ]
