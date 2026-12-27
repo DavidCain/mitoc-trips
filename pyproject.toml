@@ -138,22 +138,22 @@ test = [
 ]
 
 lint = [
-  "pylint>=3",
+  "pylint>=4",
   "ruff>=0.17.7",
 ]
 
 mypy = [
   "celery-types",
   "django-stubs>=6.1,<2028",
-  "django-stubs-ext",
-  "mypy",
+  "django-stubs-ext>=6.1,<2028",
+  "mypy>=2.5.0",
   "types-certifi",
   "types-cryptography",
 ]
 
 # Dependencies helpful for local development, not used otherwise
 localdev = [
-  "django-debug-toolbar",
+  "django-debug-toolbar>=9",
   "ipdb",
 ]
 
