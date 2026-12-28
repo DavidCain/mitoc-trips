@@ -8,7 +8,7 @@ from ws import enums, models
 
 
 class DataDump:
-    def __init__(self, participant_id):
+    def __init__(self, participant_id: int) -> None:
         all_participants = models.Participant.objects.select_related(
             "emergency_info__emergency_contact", "car", "lotteryinfo"
         ).prefetch_related("signup_set__trip")

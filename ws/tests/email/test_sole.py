@@ -56,7 +56,7 @@ class StudentTravelFormTest(TestCase):
         on_trip = "\n".join(
             [
                 "Trip participants:",
-                "  - Suzy Queue (suzy@example.com) +17815551234",
+                "  - Suzy Queue (suzy@example.com) +1 781-555-1234",
                 "  - Joe Schmo (joe@example.com)",
             ]
         )
@@ -95,7 +95,7 @@ class StudentTravelFormTest(TestCase):
         self.assertEqual(len(leaders), 1)
         self.assertEqual(
             leaders[0].get_text(" ", strip=True),
-            "Tim Beaver +16172531000",
+            "Tim Beaver +1 617-253-1000",
         )
         leader_link = leaders[0].find("a")
         self.assertEqual(leader_link.text, "Tim Beaver")
@@ -114,7 +114,7 @@ class StudentTravelFormTest(TestCase):
         self.assertEqual(joe.find("a")["href"], "mailto:joe@example.com")
 
         # Suzy has a cell phone, Joe does not
-        self.assertEqual(suzy.find("em").text, "+17815551234")
+        self.assertEqual(suzy.find("em").text, "+1 781-555-1234")
         self.assertIsNone(joe.find("em"))
 
         # Signatory info

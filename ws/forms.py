@@ -68,7 +68,6 @@ class ParticipantForm(forms.ModelForm):
                 attrs={"title": "Full name", "pattern": r"^.* .*$"}
             ),
             "email": forms.Select(),
-            "cell_phone": widgets.PhoneInput,
         }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -80,6 +79,8 @@ class ParticipantForm(forms.ModelForm):
             kwargs["instance"].affiliation = ""
 
         super().__init__(*args, **kwargs)
+
+        self.fields["cell_phone"].widget.attrs["placeholder"] = "+1 617-253-1000"
 
         self.verified_emails = self.user.emailaddress_set.filter(
             verified=True
@@ -155,8 +156,11 @@ class EmergencyContactForm(forms.ModelForm):
                 attrs={"title": "Full name", "pattern": r"^.* .*$"}
             ),
             "email": forms.TextInput(),
-            "cell_phone": widgets.PhoneInput,
         }
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["cell_phone"].widget.attrs["placeholder"] = "+1 617-253-1000"
 
 
 class EmergencyInfoForm(forms.ModelForm):

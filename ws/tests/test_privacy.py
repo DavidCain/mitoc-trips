@@ -54,7 +54,7 @@ class DataDumpTest(TestCase):
                         {
                             "emergency_contact": {
                                 "name": "My Mother",
-                                "cell_phone": "+17815550342",
+                                "cell_phone": "+1 781-555-0342",
                                 "relationship": "Mother",
                                 "email": "mum@example.com",
                             },

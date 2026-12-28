@@ -125,10 +125,10 @@ class BasicWaiverTests(WaiverBaseTest):
         )
         expected = {
             "textTabs": [
-                {"tabLabel": "Phone number", "value": "+17815551234"},
+                {"tabLabel": "Phone number", "value": "+1 781-555-1234"},
                 {"tabLabel": "Emergency Contact", "value": "Beatrice Beaver"},
                 {"tabLabel": "Emergency Contact Relation", "value": "Mother"},
-                {"tabLabel": "Emergency Contact's Phone", "value": "+17815550342"},
+                {"tabLabel": "Emergency Contact's Phone", "value": "+1 781-555-0342"},
             ],
             "radioGroupTabs": [
                 {

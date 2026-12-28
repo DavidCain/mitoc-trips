@@ -118,7 +118,12 @@ def prefilled_tabs(participant: models.Participant) -> DocusignTabs:
     docusign_affiliation = AFFILIATION_MAPPING[participant.affiliation]
     return {
         "textTabs": [
-            {"tabLabel": "Phone number", "value": str(participant.cell_phone)},
+            {
+                "tabLabel": "Phone number",
+                # Prefilling with the presentation (+1 617-555-1234) format works!
+                # (We don't need to use E.164 here or anything...)
+                "value": str(participant.cell_phone),
+            },
             {"tabLabel": "Emergency Contact", "value": e_contact.name},
             {"tabLabel": "Emergency Contact Relation", "value": e_contact.relationship},
             {

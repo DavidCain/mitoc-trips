@@ -21,7 +21,7 @@ class ShowWimpTagsTests(TestCase):
         soup = BeautifulSoup(html, "xml")
 
         # We check that key contact information is shown!
-        self.assertTrue(soup.find(string="+13395551111"))
+        self.assertTrue(soup.find(string="+1 339-555-1111"))
         self.assertTrue(soup.find("a", href="mailto:wimp@mit.edu"))
         self.assertTrue(soup.find("a", href="mailto:thewimp@example.com"))
 
