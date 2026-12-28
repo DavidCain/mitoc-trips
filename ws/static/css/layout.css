@@ -221,22 +221,6 @@ h4#car label {
   background-color: inherit;
 }
 
-
-
-.chart .legend {
-  fill: black;
-  font: 14px sans-serif;
-  text-anchor: start;
-  font-size: 12px;
-}
-
-.axis path,
-.axis line {
-  fill: none;
-  stroke: #000;
-  shape-rendering: crispEdges;
-}
-
 /* Bugfix for input occasionally shrinking to 10px
  * See: https://github.com/angular-ui/ui-select/issues/533
  */
