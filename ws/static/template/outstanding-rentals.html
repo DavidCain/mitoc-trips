@@ -6,7 +6,7 @@
       data-uib-popover-html="rentalMsg"
       data-popover-placement="bottom"
       data-popover-title="Renting from MITOC">
-      <i class="fas fa-info-circle"></i>
+      <i class="fa-solid fa-circle-info"></i>
     </a>
     <span class="badge" ></span>
     <span class="badge" data-ng-show="rentals.length" data-ng-bind="rentals.length"></span>
@@ -24,7 +24,7 @@
             <a role="button"
               data-uib-popover="You'll be charged a minimum of one day per week an item is checked out."
               data-popover-title="Charge per day of use">
-              <i class="fas fa-info-circle"></i>
+              <i class="fa-solid fa-circle-info"></i>
             </a>
           </th>
           <th>Checked out</th>
@@ -37,7 +37,7 @@
               data-ng-if="item.overdue"
               data-uib-popover="Please return this item."
               data-popover-title="Overdue!">
-              <i class="fas fa-exclamation-triangle" data-ng-class="{'text-danger': item.overdue}"></i>
+              <i class="fa-solid fa-triangle-exclamation" data-ng-class="{'text-danger': item.overdue}"></i>
             </a>
             <span data-ng-bind="item.name"></span>
           </td>

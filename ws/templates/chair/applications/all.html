@@ -56,7 +56,7 @@
         Needs Recommendation
         {% if needs_rec %}
           <a role="button" href="{% url 'view_application' activity_enum.value needs_rec.0.id %}" class="btn btn-primary pull-right">
-            <i class="fas fa-thumbs-up"></i>
+            <i class="fa-solid fa-thumbs-up"></i>
             Start
           </a>
         {% endif %}
@@ -106,7 +106,7 @@
         Needs Rating
         {% if needs_rating %}
           <a role="button" href="{% url 'view_application' activity_enum.value needs_rating.0.id %}" class="btn btn-success pull-right">
-            <i class="fas fa-star-half"></i>
+            <i class="fa-solid fa-star-half"></i>
             Start
           </a>
         {% endif %}
@@ -161,7 +161,7 @@
           <tr>
             <td>
               {% if application.archived %}
-                <i class="fa fa-archive" title="Archived"></i>
+                <i class="fa-regular fa-box-archive" title="Archived"></i>
               {% endif %}
               <a href="{% url 'view_application' activity_enum.value application.id %}">{{ application.participant.name }}</a>
             </td>

@@ -1,7 +1,7 @@
 <div class="btn-group" role="group">
   {% if is_chair or is_creator or is_trip_leader %}
-    <a type="button" class="btn btn-default" href="{% url 'edit_trip' trip.pk %}"   ><i class="fas fa-edit"  ></i>&nbsp;Edit</a>
-    <a type="button" class="btn btn-default" href="{% url 'trip_medical' trip.pk %}"><i class="fas fa-medkit"></i>&nbsp;WIMP info</a>
+    <a type="button" class="btn btn-default" href="{% url 'edit_trip' trip.pk %}"   ><i class="fa-solid fa-pen-to-square"  ></i>&nbsp;Edit</a>
+    <a type="button" class="btn btn-default" href="{% url 'trip_medical' trip.pk %}"><i class="fa-solid fa-suitcase-medical"></i>&nbsp;WIMP info</a>
 
     <a type="button"
        class="btn btn-default {{ trip.info|yesno:",btn-danger" }}"
@@ -9,10 +9,10 @@
         {% if not trip.info %}
           uib-tooltip="Not yet completed"
         {% endif %}
-    ><i class="fas fa-list-alt"></i>&nbsp;Itinerary</a>
+    ><i class="fa-solid fa-rectangle-list"></i>&nbsp;Itinerary</a>
 
     {% if is_trip_leader %}
-      <a type="button" class="btn btn-default" href="{% url 'review_trip' trip.pk %}"><i class="fas fa-comments"></i>&nbsp;Feedback</a>
+      <a type="button" class="btn btn-default" href="{% url 'review_trip' trip.pk %}"><i class="fa-solid fa-comments"></i>&nbsp;Feedback</a>
     {% endif %}
 
     {# Approval is a chair-only function #}
@@ -22,7 +22,7 @@
            class="btn btn-default"
            href="{% url 'view_trip_for_approval' trip.activity trip.pk %}"
            >
-           <i class="fas fa-fw fa-square"></i>
+           <i class="fa-solid fa-fw fa-square"></i>
            Review
         </a>
       {% else %}
@@ -34,19 +34,19 @@
              uib-tooltip="by {{ last_approval.approver.name }} {{ last_approval.time_created }}"
            {% endif %}
            >
-           <i class="fas fa-fw fa-check-square"></i>
+           <i class="fa-solid fa-fw fa-square-check"></i>
            Approved!
         </button>
       {% endif %}
     {% endif %}
   {% endif %}
 
-  <a type="button" class="btn btn-default" href="{% url 'create_trip' %}?duplicate_trip_id={{ trip.pk }}"><i class="fas fa-copy"  ></i>&nbsp;Duplicate</a>
+  <a type="button" class="btn btn-default" href="{% url 'create_trip' %}?duplicate_trip_id={{ trip.pk }}"><i class="fa-solid fa-copy"  ></i>&nbsp;Duplicate</a>
 </div>
 
 {% if is_creator or is_chair %} {# Other trip leaders cannot delete the trip #}
   <a role="button" href="{% url 'delete_trip' trip.pk%}" class="btn btn-default pull-right">
-    <i class="fas fa-fw fa-trash-alt"></i>&nbsp;
+    <i class="fa-solid fa-fw fa-trash-can"></i>&nbsp;
     <span data-ng-bind="label || 'Delete'">Delete</span>
   </a>
 {% endif %}

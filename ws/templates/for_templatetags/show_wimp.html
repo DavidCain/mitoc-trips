@@ -9,16 +9,16 @@
     <ul class="list-unstyled">
       {% if participant.cell_phone %}
         {# A WIMP should _really_ have a mobile phone #}
-        <li><i class="fa fa-fw fa-mobile"></i>{{ participant.cell_phone }}</li>
+        <li><i class="fa-regular fa-fw fa-mobile"></i>{{ participant.cell_phone }}</li>
       {% endif %}
       {% if show_wimp_at_mit %}
         <li>
-          <i class="fas fa-fw fa-envelope"></i>
+          <i class="fa-solid fa-fw fa-envelope"></i>
           <a href="mailto:wimp@mit.edu">wimp@mit.edu</a>
         </li>
       {% endif %}
       <li>
-        <i class="far fa-fw fa-envelope"></i>
+        <i class="fa-regular fa-fw fa-envelope"></i>
         <a href="mailto:{{ participant.email }}">{{ participant.email }}</a>
       </li>
     </ul>

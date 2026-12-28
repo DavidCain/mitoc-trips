@@ -125,7 +125,7 @@
       </div>
     </div>
 
-    <h3><i class="fas fa-book"></i> Application</h3>
+    <h3><i class="fa-solid fa-book"></i> Application</h3>
     {% application_summary application %}
     {% application_details application %}
 
@@ -140,7 +140,7 @@
           data-ng-mouseover="hover = true"
           data-ng-mouseleave="hover = false"
           >
-          <i class="fas fa-archive"></i>
+          <i class="fa-solid fa-box-archive"></i>
           Archive
         </button>
       </form>
@@ -159,7 +159,7 @@
     {% messages_alerts %}
     {% if recommendations %}
       <div id="leader_recommandations">
-        <h3><i class="fas fa-thumbs-up"></i> Recommendations</h3>
+        <h3><i class="fa-solid fa-thumbs-up"></i> Recommendations</h3>
         {% if hide_recs %}
           <em>Hidden to minimize bias</em>. Make a recommendation to reveal or
           <a href data-ng-click="showRecs = !showRecs" data-ng-bind="showRecs ? 'hide again' : 'show anyway'"></a>.
@@ -189,7 +189,7 @@
     {% feedback_table all_feedback %}
 
     {% if trips_led %}
-      <h3><i class="fas fa-suitcase"></i> Trips Led</h3>
+      <h3><i class="fa-solid fa-suitcase"></i> Trips Led</h3>
       {% simple_trip_list trips_led 50 True %}
     {% endif %}
   </div>

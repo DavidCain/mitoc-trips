@@ -33,8 +33,8 @@
     Upcoming
     <span class="hidden-xs">trips</span>
     <span class="btn-group pull-right">
-      <a role="button" class="btn btn-default" href="{% url 'rss-upcoming_trips' %}"><i class="fas fa-rss"></i> RSS</a>
-      <a role="button" class="btn btn-default" href="http://mailman.mit.edu/mailman/listinfo/mitoc-trip-announce"><i class="fas fa-envelope"></i> Weekly digest</a>
+      <a role="button" class="btn btn-default" href="{% url 'rss-upcoming_trips' %}"><i class="fa-solid fa-rss"></i> RSS</a>
+      <a role="button" class="btn btn-default" href="http://mailman.mit.edu/mailman/listinfo/mitoc-trip-announce"><i class="fa-solid fa-envelope"></i> Weekly digest</a>
     </span>
   {% endif %}
 </h3>
@@ -57,17 +57,17 @@
 <p>
   {% if must_login_to_view_older_trips %}
   <a href="{% url 'account_login' %}?next={% url 'trips' %}?after={{ previous_lookup_date|date:"Y-m-d" }}">
-    <i class="fas fa-history"></i>
+    <i class="fa-solid fa-clock-rotate-left"></i>
     Log in to view previous trips
     </a>
   {% elif previous_lookup_date %}
     {# We hide this link when there are no trips earlier #}
     <a href="{% url 'trips' %}?after={{ previous_lookup_date|date:"Y-m-d" }}">
-      <i class="fas fa-history"></i>
+      <i class="fa-solid fa-clock-rotate-left"></i>
       Previous trips
     </a>
   {% endif %}
-  <a class="pull-right" href="https://mitoc.mit.edu"><i class="fas fa-external-link-alt"></i>&nbsp;MITOC home page</a>
+  <a class="pull-right" href="https://mitoc.mit.edu"><i class="fa-solid fa-up-right-from-square"></i>&nbsp;MITOC home page</a>
 </p>
 
 {% endblock content %}

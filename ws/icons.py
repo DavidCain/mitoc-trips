@@ -12,38 +12,38 @@ PRIMARY_PROGRAMS = frozenset([Program.SERVICE, Program.SCHOOL_OF_ROCK])
 
 ICON_BY_TRIP_TYPE: Mapping[TripType, str] = MappingProxyType(
     {
-        TripType.HIKING: "hiking",
-        TripType.TRAIL_RUNNING: "running",
-        TripType.BC_SKIING: "skiing",
-        TripType.XC_SKIING: "skiing-nordic",
-        TripType.RESORT_SKIING: "skiing",  # pro has `ski-lift`
-        TripType.ICE_SKATING: "skating",  # pro has `ice-skate`
-        TripType.ICE_CLIMBING: "icicles",
-        TripType.SURFING: "swimmer",
-        TripType.ULTIMATE: "compact-disc",  # close enough
-        TripType.GYM_CLIMBING: "hand-rock",
-        TripType.SPORT_CLIMBING: "hand-rock",
-        TripType.TRAD_CLIMBING: "hand-rock",
-        TripType.BOULDERING: "hands",  # kinda looks like a spotter?
-        TripType.MOUNTAIN_BIKING: "biking",  # pro has `biking-mountain`
-        TripType.ROAD_BIKING: "biking",
-        TripType.YOGA: "om",
+        TripType.HIKING: "fa-person-hiking",
+        TripType.TRAIL_RUNNING: "fa-person-running",
+        TripType.BC_SKIING: "fa-person-skiing",
+        TripType.XC_SKIING: "fa-person-skiing-nordic",
+        TripType.RESORT_SKIING: "fa-person-skiing",  # pro has `fa-ski-lift`
+        TripType.ICE_SKATING: "fa-person-skating",  # pro has `fa-ice-skate`
+        TripType.ICE_CLIMBING: "fa-icicles",
+        TripType.SURFING: "fa-person-swimming",
+        TripType.ULTIMATE: "fa-compact-disc",  # close enough (pro has `fa-flying-disc`)
+        TripType.GYM_CLIMBING: "fa-hand-back-fist",
+        TripType.SPORT_CLIMBING: "fa-hand-back-fist",
+        TripType.TRAD_CLIMBING: "fa-hand-back-fist",
+        TripType.BOULDERING: "fa-hands-holding",  # kinda looks like a spotter?
+        TripType.MOUNTAIN_BIKING: "fa-person-biking",  # pro has `fa-person-biking-mountain`
+        TripType.ROAD_BIKING: "fa-person-biking",
+        TripType.YOGA: "fa-om",
     }
 )
 
 # Exhaustive mapping of every program to a distinct icon
 ICON_BY_PROGRAM: Mapping[Program, str] = MappingProxyType(
     {
-        Program.BIKING: "biking",  # pro has `biking-mountain`
-        Program.BOATING: "water",
-        Program.CABIN: "home",
-        Program.CIRCUS: "users",
-        Program.CLIMBING: "hand-rock",  # (use regular with `far`)
-        Program.HIKING: "hiking",
-        Program.SCHOOL_OF_ROCK: "school",
-        Program.SERVICE: "hands-helping",
-        Program.WINTER_NON_IAP: "snowman",
-        Program.WINTER_SCHOOL: "snowflake",
+        Program.BIKING: "fa-person-biking",  # pro has `fa-person-biking-mountain`
+        Program.BOATING: "fa-sailboat",
+        Program.CABIN: "fa-house",
+        Program.CIRCUS: "fa-users",
+        Program.CLIMBING: "fa-hand-back-fist",
+        Program.HIKING: "fa-person-hiking",
+        Program.SCHOOL_OF_ROCK: "fa-school",
+        Program.SERVICE: "fa-handshake-angle",
+        Program.WINTER_NON_IAP: "fa-snowman",
+        Program.WINTER_SCHOOL: "fa-snowflake",
         # No icon for the 'none' program
         Program.NONE: "",
     }
@@ -76,7 +76,6 @@ def for_trip(trip: models.Trip) -> SafeString:
     icon = fa_icon_for_trip(trip)
     if not icon:
         return mark_safe("")  # (For consistent return type)
-    solid_regular = "far" if icon == "hand-rock" else "fa"
     title = escape(_describe(trip))
-    html = f'<i class="{solid_regular} fa-fw fa-{icon}" title="{title}"></i>'
+    html = f'<i class="fa-regular fa-fw {icon}" title="{title}"></i>'
     return mark_safe(html)  # ruff: ignore[suspicious-mark-safe-usage]

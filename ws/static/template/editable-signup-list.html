@@ -3,10 +3,10 @@
     <div class="row">
       <div class="col-md-3">
         <span class="sort-handle">
-          <i class="fas fa-grip-vertical mr-1"></i>
+          <i class="fa-solid fa-grip-vertical mr-1"></i>
         </span>
 	
-        <i data-ng-if="signup.paired_with" class="fas fa-link"></i>
+        <i data-ng-if="signup.paired_with" class="fa-solid fa-link"></i>
         <label data-ng-bind="signup.participant.name"></label>
         <car-badge data-car-status="signup.car_status"
                    data-number-of-passengers="signup.number_of_passengers">
@@ -42,7 +42,7 @@
           <span data-ng-bind="signup.notes"></span>
         </p>
         <div data-ng-if="signup.feedback.length && !hideFeedback">
-          <label><i class="fas fa-comment"></i>&nbsp;Feedback</label>
+          <label><i class="fa-solid fa-comment"></i>&nbsp;Feedback</label>
           <ul class="list-unstyled" data-ng-repeat="feedback in signup.feedback">
             <li>{{ feedback.comments }} - <small>{{ feedback.leader }} on <a data-ng-href="/trips/{{feedback.trip.id}}/" data-ng-bind="feedback.trip.name"></a></small></li>
           </ul>

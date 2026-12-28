@@ -29,8 +29,8 @@
     </div>
     {# Edge case: Make sure that "Search" still returns HTML if a CSV was requested. #}
     <button type="submit" class="btn btn-primary" formaction="{% url 'leaderboard' %}">Search</button>
-    <button type="submit" class="btn btn-default" formaction="{% url 'leaderboard_csv' %}"><i class="fas fa-download"></i>&nbsp; CSV</button>
-    {% if request.GET %}<a href="{% url 'leaderboard' %}" role="button" class="btn btn-default"><i class="fas fa-eraser"></i>&nbsp;Clear filters</a>{% endif %}
+    <button type="submit" class="btn btn-default" formaction="{% url 'leaderboard_csv' %}"><i class="fa-solid fa-download"></i>&nbsp; CSV</button>
+    {% if request.GET %}<a href="{% url 'leaderboard' %}" role="button" class="btn btn-default"><i class="fa-solid fa-eraser"></i>&nbsp;Clear filters</a>{% endif %}
   </form>
 
   <h1>{{ leaderboard_title }}</h1>
@@ -47,7 +47,7 @@
             <th data-type="numeric">
               {# When rendering *lots* of programs, we'll conserve space #}
               <span{% if not show_program_labels %} uib-tooltip="{{ program.label }}"{% endif %}>
-                <i class="fa fw fa-{% program_icon program 'times' %}"></i>
+                <i class="fa-solid {% program_icon program 'fa-times' %}"></i>
                 {% if show_program_labels %}{{ program.label }}{% endif %}
               </span>
             </th>

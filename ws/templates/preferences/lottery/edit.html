@@ -12,7 +12,7 @@
 {{ block.super }}
 
 {% if currently_winter_school %}
-  <h2><i class="fa fa-snowflake"></i> Lottery Preferences</h2>
+  <h2><i class="fa-regular fa-snowflake"></i> Lottery Preferences</h2>
 
   <p class="lead">
     Due to the large number of Winter School participants, placement for each weekend's trips will be
@@ -49,10 +49,10 @@
 
       <div class="hidden">{{ lottery_form.car_status }}</div>  {# Hidden so that Angular controls will set it #}
       <div class="btn-group" data-ng-cloak>
-        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'none'"><i class="fas fa-times"></i>&nbsp;Not driving</label>
-        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'rent'"><i class="fas fa-taxi"></i>&nbsp;Willing to rent</label>
-        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'own'" ><i class="fas fa-car"></i>&nbsp;Can drive others</label>
-        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'self'" ><i class="fas fa-car-alt"></i>&nbsp;Will drive self</label>
+        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'none'"><i class="fa-solid fa-xmark"></i>&nbsp;Not driving</label>
+        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'rent'"><i class="fa-solid fa-taxi"></i>&nbsp;Willing to rent</label>
+        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'own'" ><i class="fa-solid fa-car"></i>&nbsp;Can drive others</label>
+        <label class="btn btn-default" data-ng-model="car_status" uib-btn-radio="'self'" ><i class="fa-solid fa-car-rear"></i>&nbsp;Will drive self</label>
       </div>
 
       <div class="clearfix"></div>
@@ -121,7 +121,7 @@
             role="button"
             data-uib-popover="Click and drag to order your trips. Delete any trips you're no longer interested in."
             data-popover-title="How to rank trips">
-            <i class="fas fa-info-circle"></i>
+            <i class="fa-solid fa-circle-info"></i>
           </a>
           {% endif %}
         </h3>

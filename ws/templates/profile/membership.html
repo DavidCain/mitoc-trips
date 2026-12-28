@@ -41,7 +41,7 @@
     </div>
     <div class="col-sm-6 col-sm-pull-6">
       {% if viewing_participant %}
-        <h3><i class="fas fa-user"></i> Personal </h3>
+        <h3><i class="fa-solid fa-user"></i> Personal </h3>
         <dl class="dl-horizontal">
           <dt>Name</dt>
           <dd>{{ viewing_participant.name }}</dd>
@@ -132,7 +132,7 @@
         <div class="btn-group">
           {% if viewing_participant %}
             <a type="button" class="btn btn-default" href="{% url 'edit_profile' %}?next={% url 'pay_dues' %}">
-              <i class="fas fa-edit"></i>&nbsp;Edit Information
+              <i class="fa-solid fa-pen-to-square"></i>&nbsp;Edit Information
             </a>
           {% endif %}
           <button type="submit" class="btn btn-primary"
@@ -144,7 +144,7 @@
               data-ng-disabled="!amount || ((affiliation === 'MU' || affiliation === 'MG') && (email.endsWith('@alum.mit.edu') || !email.endsWith('mit.edu')))"
             {% endif %}
             >
-            <i class="fas fa-credit-card"></i>&nbsp;Pay <span data-ng-bind="amount ? '$' + amount: ''"></span> {{ viewing_participant.get_affiliation_display }} dues
+            <i class="fa-solid fa-credit-card"></i>&nbsp;Pay <span data-ng-bind="amount ? '$' + amount: ''"></span> {{ viewing_participant.get_affiliation_display }} dues
           </button>
         </div>
         <div>

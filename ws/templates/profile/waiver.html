@@ -28,7 +28,7 @@ Sign waiver
     </div>
     <div class="col-md-6 col-md-pull-6">
       {% if viewing_participant %}
-        <h3><i class="fas fa-user"></i> Personal </h3>
+        <h3><i class="fa-solid fa-user"></i> Personal </h3>
         <dl class="dl-horizontal" data-ng-non-bindable>
           <dt>Name</dt>
           <dd>{{ viewing_participant.name }}</dd>
@@ -40,7 +40,7 @@ Sign waiver
           <dd>{{ viewing_participant.get_affiliation_display }}</dd>
         </dl>
 
-        <h3><i class="fas fa-medkit"></i> Emergency Contact </h3>
+        <h3><i class="fa-solid fa-suitcase-medical"></i> Emergency Contact </h3>
         <dl class="dl-horizontal" data-ng-non-bindable>
           <dt>Name</dt>
           <dd>{{ viewing_participant.emergency_info.emergency_contact.name }}</dd>
@@ -61,7 +61,7 @@ Sign waiver
           {{ waiver_form|crispy }}
         {% endif %}
         <div>
-          <a role="button" class="btn btn-default" data-ng-click="under_18 = !under_18"><i class="fas fa-child"></i>&nbsp;Under 18?</a>
+          <a role="button" class="btn btn-default" data-ng-click="under_18 = !under_18"><i class="fa-solid fa-child"></i>&nbsp;Under 18?</a>
           <div data-ng-cloak data-ng-if="under_18">
             {{ guardian_form|crispy }}
           </div>
@@ -70,11 +70,11 @@ Sign waiver
         <div class="btn-group">
           {% if viewing_participant %}
             <a type="button" class="btn btn-default" href="{% url 'edit_profile' %}?next={% url 'initiate_waiver' %}">
-                <i class="fas fa-edit"></i>&nbsp;Edit Information
+                <i class="fa-solid fa-pen-to-square"></i>&nbsp;Edit Information
             </a>
           {% endif %}
           <button type="submit" class="btn btn-primary">
-            <i class="fas fa-file-alt"></i>&nbsp;Sign Waiver
+            <i class="fa-solid fa-file-lines"></i>&nbsp;Sign Waiver
           </button>
         </div>
       </form>

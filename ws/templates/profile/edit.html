@@ -15,7 +15,7 @@ Edit profile {% if participant %} - {{ participant.name }}{% endif %}
     {% csrf_token %}
     <div class="row">
         <div class="col-sm-6">
-            <h3 id="personal_info"><i class="fas fa-user"></i> Personal info</h3>
+            <h3 id="personal_info"><i class="fa-solid fa-user"></i> Personal info</h3>
             {{ participant_form|crispy }}
 
             {% if not has_mit_email %}
@@ -45,7 +45,7 @@ Edit profile {% if participant %} - {{ participant.name }}{% endif %}
         </div>
         <div class="col-sm-6">
             <h3 id="car" class="required">
-                <i class="fas fa-car"></i>&nbsp;
+                <i class="fa-solid fa-car"></i>&nbsp;
                 <label for="car_ownership">Do you have a car?</label>
                 <div id="car_ownership" class="btn-group" role="group" data-ng-init="{{ has_car_checked|yesno:"car.owner=true,car.owner=false," }}" data-ng-required>
                     <label class="btn" data-ng-model="car.owner" data-ng-class="car.owner ? 'btn-primary' : 'btn-default'" data-uib-btn-radio="true">Yes</label>
@@ -88,7 +88,7 @@ Edit profile {% if participant %} - {{ participant.name }}{% endif %}
     {% endif %}
     <div class="row">
       <div class="col-sm-6">
-        <h3 id="emergency_info"><i class="fas fa-notes-medical"></i> Emergency info</h3>
+        <h3 id="emergency_info"><i class="fa-solid fa-notes-medical"></i> Emergency info</h3>
         <p>
           <strong>You do not have to share anything here.</strong>
           <span> <a href="{% url 'help-personal_info' %}">Read more on privacy</a>.</span>
@@ -105,7 +105,7 @@ Edit profile {% if participant %} - {{ participant.name }}{% endif %}
       </div>
 
       <div class="col-sm-6">
-        <h3 id="emergency_contact"><i class="fas fa-ambulance"></i> Emergency contact</h3>
+        <h3 id="emergency_contact"><i class="fa-solid fa-truck-medical"></i> Emergency contact</h3>
         <p>
           Please consider an alternate person if your primary contact
           will be on trips with you.

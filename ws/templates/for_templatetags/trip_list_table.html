@@ -29,7 +29,7 @@
             {% if trip.chair_approved %}
               {# We just surface the date -- more details can be found in the trip page #}
               <span {% if trip.last_approval %}uib-tooltip="Approved {{ trip.last_approval }}"{% endif %}>
-                <i class="fas fa-fw fa-check text-success"></i>
+                <i class="fa-solid fa-fw fa-check text-success"></i>
               </span>
             {% else %}
               {# Old unapproved trips (or upcoming trips) can still show an icon #}
@@ -59,11 +59,11 @@
             {% if approve_mode %}
               {% if trip.info %}
                 <span uib-tooltip="Itinerary submitted">
-                  <i class="fas fa-fw fa-check text-success"></i>
+                  <i class="fa-solid fa-fw fa-check text-success"></i>
                 </span>
               {% else %}
                 <span uib-tooltip="No itinerary!">
-                  <i class="fas fa-fw fa-exclamation-triangle text-danger"></i>
+                  <i class="fa-solid fa-fw fa-triangle-exclamation text-danger"></i>
                 </span>
               {% endif %}
             {% endif %}

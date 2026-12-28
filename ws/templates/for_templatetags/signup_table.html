@@ -18,11 +18,11 @@
             {% if info and info.car_status != "none" %}
               <span class="badge" data-uib-tooltip="{{ info.driver_summary }}">
                 {% if info.car_status == "own" %}
-                  <i class="fa fa-car"></i>
+                  <i class="fa-regular fa-car"></i>
                 {% elif info.car_status == "rent" %}
-                  <i class="fa fa-taxi"></i>
+                  <i class="fa-regular fa-taxi"></i>
                 {% elif info.car_status == "self" %}
-                  <i class="fa fa-car-alt"></i>
+                  <i class="fa-regular fa-car-rear"></i>
                 {% endif %}
                 {% if info.number_of_passengers %}
                 +{{info.number_of_passengers}}

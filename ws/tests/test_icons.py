@@ -11,12 +11,12 @@ class FontAwesomeIconTest(SimpleTestCase):
             trip_type=enums.TripType.TRAD_CLIMBING.value,
             program=enums.Program.SCHOOL_OF_ROCK.value,
         )
-        self.assertEqual(icons.fa_icon_for_trip(mrp_trip), "school")
+        self.assertEqual(icons.fa_icon_for_trip(mrp_trip), "fa-school")
 
         service_trip = factories.TripFactory.build(
             trip_type=enums.TripType.HIKING.value, program=enums.Program.SERVICE.value
         )
-        self.assertEqual(icons.fa_icon_for_trip(service_trip), "hands-helping")
+        self.assertEqual(icons.fa_icon_for_trip(service_trip), "fa-handshake-angle")
 
     def test_special_trip_types(self) -> None:
         """Most trip types have their own custom icon."""
@@ -24,21 +24,21 @@ class FontAwesomeIconTest(SimpleTestCase):
             trip_type=enums.TripType.ICE_CLIMBING.value,
             program=enums.Program.WINTER_SCHOOL.value,
         )
-        self.assertEqual(icons.fa_icon_for_trip(ice_trip), "icicles")
+        self.assertEqual(icons.fa_icon_for_trip(ice_trip), "fa-icicles")
 
         ultimate_trip = factories.TripFactory.build(
             name="Ultimate Pickup",
             trip_type=enums.TripType.ULTIMATE.value,
             program=enums.Program.NONE.value,
         )
-        self.assertEqual(icons.fa_icon_for_trip(ultimate_trip), "compact-disc")
+        self.assertEqual(icons.fa_icon_for_trip(ultimate_trip), "fa-compact-disc")
 
     def test_fall_back_on_program(self) -> None:
         """When lacking an icon for the trip type, we can fall back on program."""
         circus_trip = factories.TripFactory.build(
             trip_type=enums.TripType.NONE.value, program=enums.Program.CIRCUS.value
         )
-        self.assertEqual(icons.fa_icon_for_trip(circus_trip), "users")
+        self.assertEqual(icons.fa_icon_for_trip(circus_trip), "fa-users")
 
     def test_no_known_icon(self) -> None:
         """We don't always have an icon for the program/trip type combo."""
@@ -82,7 +82,7 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(climbing_trip),
-            '<i class="far fa-fw fa-hand-rock" title="Gym climbing"></i>',
+            '<i class="fa-regular fa-fw fa-hand-back-fist" title="Gym climbing"></i>',
         )
 
     def test_no_trip_type(self) -> None:
@@ -92,14 +92,15 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(circus_trip),
-            '<i class="fa fa-fw fa-users" title="Circus"></i>',
+            '<i class="fa-regular fa-fw fa-users" title="Circus"></i>',
         )
 
         cabin_trip = factories.TripFactory.build(
             trip_type=enums.TripType.OTHER.value, program=enums.Program.CABIN.value
         )
         self.assertEqual(
-            icons.for_trip(cabin_trip), '<i class="fa fa-fw fa-home" title="Cabin"></i>'
+            icons.for_trip(cabin_trip),
+            '<i class="fa-regular fa-fw fa-house" title="Cabin"></i>',
         )
 
     def test_trip_type(self) -> None:
@@ -109,5 +110,5 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(skating_trip),
-            '<i class="fa fa-fw fa-skating" title="Ice skating"></i>',
+            '<i class="fa-regular fa-fw fa-person-skating" title="Ice skating"></i>',
         )
