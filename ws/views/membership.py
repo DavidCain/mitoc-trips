@@ -13,8 +13,10 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
+from django.utils.csp import CSP
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.csp import csp_override
 from django.views.generic import DetailView, FormView
 
 from ws import forms, models, waivers
@@ -70,6 +72,16 @@ class RefreshMembershipView(DetailView):
         return super().dispatch(request, *args, **kwargs)
 
 
+CYBERSOURCE_FORM_ACTION = "https://shopmitprd.mit.edu/controller/index.php"
+
+
+@method_decorator(
+    [
+        participant_or_anon,
+        csp_override({"form-action": [CSP.SELF, CYBERSOURCE_FORM_ACTION]}),
+    ],
+    name="dispatch",
+)
 class PayDuesView(FormView):
     """Allow members to purchase a membership for an email address.
 
@@ -112,6 +124,7 @@ class PayDuesView(FormView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         return {
             **super().get_context_data(),
+            "cybersource_form_action": CYBERSOURCE_FORM_ACTION,
             "missing_verified_mit_email": self._is_missing_verified_mit_email(),
         }
 
@@ -134,10 +147,6 @@ class PayDuesView(FormView):
             else:
                 messages.success(request, "Fetched latest membership and waiver.")
         return redirect(reverse("pay_dues"))
-
-    @method_decorator(participant_or_anon)
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
 
 
 class SignWaiverView(FormView):

@@ -18,6 +18,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.html import format_html
+from django.views.decorators.csp import csp_override
 from django.views.generic import CreateView, DetailView, ListView, TemplateView, View
 from django.views.generic.detail import SingleObjectMixin
 from django.views.generic.edit import FormMixin
@@ -148,6 +149,9 @@ class LeaderApplyView(LeaderApplicationMixin, CreateView):  # type: ignore[overr
         return context
 
     @method_decorator(user_info_required)
+    @method_decorator(
+        csp_override({"frame-src": [models.ClimbingLeaderApplication.GOOGLE_FORM_URL]})
+    )
     def dispatch(self, request, *args, **kwargs):
         activity = kwargs.get("activity")
         try:

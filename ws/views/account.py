@@ -9,6 +9,9 @@ from allauth.account.views import LoginView, PasswordChangeView
 from django.contrib import messages
 from django.http import HttpResponse
 from django.urls import reverse
+from django.utils.csp import CSP
+from django.utils.decorators import method_decorator
+from django.views.decorators.csp import csp_override
 
 from ws import models
 from ws.auth import times_seen_in_hibp
@@ -51,6 +54,19 @@ class CustomPasswordChangeView(PasswordChangeView):
         return response
 
 
+@method_decorator(
+    csp_override(
+        {
+            "font-src": [
+                CSP.SELF,
+                # Google branding requires loading their fonts!
+                "https://fonts.googleapis.com",
+                "https://fonts.gstatic.com",
+            ]
+        }
+    ),
+    name="dispatch",
+)
 class CheckIfPwnedOnLoginView(LoginView):
     """Whenever users log in, we should check that their password has not been compromised.
 

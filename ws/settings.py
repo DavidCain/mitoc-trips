@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import assert_never
 
 import sentry_sdk
+from django.utils.csp import CSP
 from sentry_sdk.integrations.celery import CeleryIntegration
 from sentry_sdk.integrations.django import DjangoIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
@@ -155,6 +156,7 @@ DATABASES = {
 MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -172,6 +174,37 @@ AUTHENTICATION_BACKENDS = (
     "allauth.account.auth_backends.AuthenticationBackend",
 )
 
+_SENTRY_INGEST_DOMAIN = "https://o48861.ingest.us.sentry.io"
+SECURE_CSP = {
+    "base-uri": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+    "default-src": [CSP.SELF],
+    "font-src": [CSP.SELF],
+    "connect-src": [
+        CSP.SELF,
+        _SENTRY_INGEST_DOMAIN,
+    ],
+    "img-src": [
+        CSP.SELF,
+        "https:",  # (Trip descriptions sometimes directly reference misc images)
+        "https://www.gravatar.com/",
+    ],
+    "script-src": [
+        CSP.SELF,
+        CSP.NONCE,
+        CSP.UNSAFE_EVAL,  # Used by AngularJS itself. =(
+    ],
+    "style-src": [
+        CSP.SELF,
+        # To rid ourselves of this unsafe setting, we would need to:
+        # 1. Move away from `style=` attributes on tags.
+        # 2. Drop Bootstrap v3
+        CSP.UNSAFE_INLINE,  # TODO: Move away from inline `style=` attributes.
+        # CSP.NONCE,  # Cannot include, or browsers will ignore previous UNSAFE_INLINE
+    ],
+    "report-uri": f"{_SENTRY_INGEST_DOMAIN}/api/104648/security/?sentry_key=8ca35907a538416cbfad696d187acdc0",
+}
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -180,6 +213,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.contrib.auth.context_processors.auth",
+                "django.template.context_processors.csp",
                 "django.template.context_processors.debug",
                 "django.template.context_processors.i18n",
                 "django.template.context_processors.media",
@@ -390,3 +424,8 @@ elif WS_MODE == environments.Mode.DEPLOYED:
     from .conf.production_settings import *  # pylint: disable=wildcard-import,unused-wildcard-import  # ruff: ignore[star-import]
 else:
     assert_never(WS_MODE)
+
+# For local development, we won't bother with HTTPS.
+# In prod, we already use HSTS, so this is somewhat superfluous.
+# Still, why not specify that all HTTP request should be HTTPS!
+SECURE_CSP["upgrade-insecure-requests"] = not DEBUG

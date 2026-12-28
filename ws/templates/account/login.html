@@ -8,7 +8,7 @@
   {{ block.super }}
   {# Google's guidelines require Roboto: https://developers.google.com/identity/branding-guidelines #}
   <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
-  <style>
+  <style nonce="{{ csp_nonce }}">
     button.google-login {
         font-family: 'Roboto', sans-serif;
         width: 100%;

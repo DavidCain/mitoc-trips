@@ -2055,7 +2055,7 @@ class WinterSchoolLeaderApplication(LeaderApplication):
 
 
 class ClimbingLeaderApplication(LeaderApplication):
-    GOOGLE_FORM_ID = "1FAIpQLSeWeIjtQ-p4mH_zGS-YvedvkbmVzBQOarIvzfzBzEgHMKuZzw"
+    GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeWeIjtQ-p4mH_zGS-YvedvkbmVzBQOarIvzfzBzEgHMKuZzw/viewform"
 
     FAMILIARITY_CHOICES = [
         ("none", "not at all"),
@@ -2159,7 +2159,7 @@ class ClimbingLeaderApplication(LeaderApplication):
             # Sadly, Google forms cannot pre-fill an email address.
             # But we can at least pre-fill a name
             kwargs["entry.1371106720"] = participant.name
-        return f"https://docs.google.com/forms/d/e/{cls.GOOGLE_FORM_ID}/viewform?{urlencode(kwargs)}"
+        return cls.GOOGLE_FORM_URL + ("?" + urlencode(kwargs) if kwargs else "")
 
 
 class DistinctAccounts(models.Model):

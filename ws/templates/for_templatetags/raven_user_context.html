@@ -1,5 +1,5 @@
 {% if not DEBUG %}
-  <script defer> {# Deferring is important, so that it's loaded after Raven #}
+  <script defer nonce="{{ csp_nonce }}"> {# Deferring is important, so that it's loaded after Raven #}
     Raven.setUserContext({{ user_context|safe }});
   </script>
 {% endif %}

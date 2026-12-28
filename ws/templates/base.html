@@ -38,7 +38,7 @@
   {% block cached_templates %}
     {# Pre-populate `$templateCache` for faster interaction with directives #}
     {% for filename, contents in angular_templates.items %}
-      <script type="text/ng-template" id="{{ filename }}">
+      <script type="text/ng-template" id="{{ filename }}" nonce="{{ csp_nonce }}">
         {{ contents|safe }}
       </script>
     {% endfor %}

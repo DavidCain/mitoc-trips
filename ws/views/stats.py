@@ -13,8 +13,10 @@ from django.http import (
 )
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.csp import CSP
 from django.utils.decorators import method_decorator
 from django.utils.safestring import SafeString
+from django.views.decorators.csp import csp_override
 from django.views.generic import FormView, TemplateView
 
 from ws import enums, forms, models
@@ -284,6 +286,13 @@ class LeaderboardView(TemplateView, FormView):
         }
 
 
+CHARTING_SCRIPTS = [
+    "https://cdn.jsdelivr.net/npm/lodash@4.18.1/lodash.min.js",
+    "https://cdn.jsdelivr.net/npm/vega@5.28.0",
+    "https://cdn.jsdelivr.net/npm/vega-embed@6.25.0",
+]
+
+
 class MembershipStatsView(TemplateView):
     template_name = "stats/membership.html"
 
@@ -292,6 +301,7 @@ class MembershipStatsView(TemplateView):
 
         context = super().get_context_data()
         context["cache_strategy"] = cache_strategy.value
+        context["CHARTING_SCRIPTS"] = CHARTING_SCRIPTS
 
         if cache_strategy is CacheStrategy.FETCH_IF_STALE_ASYNC:
             # We can report the stats last retrieval *before* the XHR.
@@ -310,6 +320,7 @@ class MembershipStatsView(TemplateView):
         return CacheStrategy(cache_str)
 
     @method_decorator(group_required("leaders"))  # TODO: Restrict to BOD only?
+    @method_decorator(csp_override({"script-src": [CSP.SELF, *CHARTING_SCRIPTS]}))
     def dispatch(self, request, *args, **kwargs):
         try:
             self._validated_cache_strategy(request)

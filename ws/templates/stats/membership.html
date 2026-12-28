@@ -5,10 +5,10 @@
 {% block js %}
   {{ block.super }}
   {# For now, use the Vega charting library for fast-and-easy charts #}
-  {# I may substitute this later for raw D3 #}
-  <script src="https://cdn.jsdelivr.net/npm/vega@5.28.0"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.25.0"></script>
-  <script>
+  {% for url in CHARTING_SCRIPTS %}
+    <script src="{{ url }}"></script>
+  {% endfor %}
+  <script nonce="{{ csp_nonce }}">
     var possibleAffiliations = [
       "MIT undergrad",
       "MIT grad student",

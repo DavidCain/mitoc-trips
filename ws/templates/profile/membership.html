@@ -52,7 +52,7 @@
         </dl>
       {% endif %}
 
-      <form action="https://shopmitprd.mit.edu/controller/index.php" method="POST" name="membershipform">
+      <form action="{{ cybersource_form_action }}" method="POST" name="membershipform">
         <div {% if viewing_participant %}class="hidden"{% endif %}>
           {# CyberSource fields, always hidden #}
           {{ form.merchant_id }}
