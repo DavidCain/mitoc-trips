@@ -64,12 +64,12 @@ class Car(models.Model):
     # Loosely validate - may wish to use international plates in the future
     license_plate = models.CharField(max_length=31, validators=[alphanum])
     state = models.CharField(max_length=2, choices=CAR_STATE_CHOICES)
-    make = models.CharField(max_length=63)
-    model = models.CharField(max_length=63)
+    make = models.CharField(max_length=20)
+    model = models.CharField(max_length=30)
     year = models.PositiveIntegerField(
         validators=[MaxValueValidator(year_max), MinValueValidator(year_min)]
     )
-    color = models.CharField(max_length=63)
+    color = models.CharField(max_length=30)
 
     def __str__(self):
         return (
@@ -81,7 +81,7 @@ class Car(models.Model):
 class EmergencyContact(models.Model):
     name = models.CharField(max_length=255)
     cell_phone = PhoneNumberField()
-    relationship = models.CharField(max_length=63)
+    relationship = models.CharField(max_length=63)  # TODO: shorten to 30
     email = models.EmailField()
 
     def __str__(self):
@@ -1108,7 +1108,7 @@ class Trip(models.Model):
     maximum_participants = models.PositiveIntegerField(
         default=8, verbose_name="Max participants"
     )
-    difficulty_rating = models.CharField(max_length=63)
+    difficulty_rating = models.CharField(max_length=42)
     level = models.CharField(
         max_length=255,
         null=True,
