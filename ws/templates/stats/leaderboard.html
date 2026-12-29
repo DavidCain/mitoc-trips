@@ -37,14 +37,14 @@
   {% if not rows %}
     <div class="alert alert-warning">No trips found!</div>
   {% else %}
-    <table class="footable">
+    <table class="table table-bordered table-responsive">
       <thead>
-        <tr>
-          <th>Name</th>
-          <th data-type="numeric">Trips led</th>
+        <tr class="active">
+          <th class="sortable">Name</th>
+          <th class="sortable">Trips led</th>
           {# All dicts will be in the exact same order! #}
           {% for program in rows.0.trips_led_per_program %}
-            <th data-type="numeric">
+            <th class="sortable">
               {# When rendering *lots* of programs, we'll conserve space #}
               <span{% if not show_program_labels %} uib-tooltip="{{ program.label }}"{% endif %}>
                 <i class="fa-solid {% program_icon program 'fa-times' %}"></i>

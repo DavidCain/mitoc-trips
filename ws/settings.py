@@ -69,7 +69,7 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "ws.storage.ManifestStorage",
+        "BACKEND": "pipeline.storage.PipelineManifestStorage",
     },
 }
 
@@ -313,13 +313,11 @@ USE_TZ = True
 # Participants must update their profile information every ~6 months
 MUST_UPDATE_AFTER_DAYS = 180
 
-vendor_js = [
+_vendor_js = [
     # (jQuery is required by many legacy deps, but is loaded with Bootstrap 3)
     # 'jquery/dist/jquery.min.js'
     "angular/angular.js",
     "lodash/lodash.js",
-    "footable/js/footable.js",
-    "footable/js/footable.sort.js",
     "jquery-ui/ui/widget.js",
     "jquery-ui/ui/mouse.js",
     "jquery-ui/ui/sortable.js",
@@ -331,7 +329,7 @@ vendor_js = [
     "js/ui-bootstrap-tpls-0.14.3.js",
 ]
 
-local_js = ["js/ws/*.js", "js/footable_breakpoints.js"]
+_local_js = ["js/ws/*.js", "js/vanilla.js"]
 
 PIPELINE = {
     # For now, skip all compression.
@@ -365,12 +363,12 @@ PIPELINE = {
         #
         # Vendor assets change very rarely, we can keep the cache a long time
         "legacy_vendor": {
-            "source_filenames": vendor_js,
+            "source_filenames": _vendor_js,
             "output_filename": "js/vendor.js",
             "extra_context": {"defer": True},
         },
         "legacy_app": {
-            "source_filenames": local_js,
+            "source_filenames": _local_js,
             "output_filename": "js/app.js",
             "extra_context": {"defer": True},
         },
@@ -379,8 +377,6 @@ PIPELINE = {
         "app": {
             "source_filenames": [
                 "css/layout.css",
-                "css/footable.core.css",  # Forked... =(
-                "css/footable.standalone.css",
                 "bootstrap/dist/css/bootstrap.min.css",
                 "ui-select/dist/select.min.css",
                 # Could be deferred separately, but it's only a few KB

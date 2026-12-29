@@ -117,7 +117,7 @@
           <thead>
             <tr>
               <th>Name</th>
-              <th data-hide="phone">Past rating</th>
+              <th>Past rating</th>
               <th>Desired rating</th>
             </tr>
           </thead>
@@ -147,13 +147,13 @@
 
   {% for year, applications in apps_by_year %}
     <h2>Past Applications - {{ year }}</h2>
-    <table class="footable">
+    <table class="table table-bordered table-responsive">
       <thead>
-        <tr>
-          <th>Name</th>
-          <th data-hide="phone">Past rating</th>
-          <th>Desired rating</th>
-          <th data-hide="phone">Assigned rating</th>
+        <tr class="active">
+          <th class="sortable">Name</th>
+          <th class="sortable">Past rating</th>
+          <th class="sortable">Desired rating</th>
+          <th class="sortable">Assigned rating</th>
         </tr>
       </thead>
       <tbody>

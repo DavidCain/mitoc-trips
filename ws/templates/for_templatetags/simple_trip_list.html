@@ -1,29 +1,30 @@
 {% load trip_tags %}
-<table class="footable">
+<table class="table table-bordered table-responsive">
   <thead>
-    <tr>
-      <th>Trip</th>
+    <tr class="active">
+      <th class="sortable">Trip</th>
       {% if not collapse_date %}
-        <th data-type="numeric" class="nowrap">Date</th>
+        <th class="sortable">Date</th>
       {% endif %}
-      <th data-hide="phone" class="nowrap">Leaders</th>
     </tr>
   </thead>
 
   <tbody>
     {% for trip in trip_list %}
       <tr>
-        <td data-ng-non-bindable>
-          {# NOTE: A collapsed footable renders the plus icon before this, on the same line. #}
-          {% trip_icon trip %}<a href="{% url 'view_trip' trip.id %}">{{ trip.name|truncatechars:max_title_chars }}</a>
-          <ul class="list-unstyled">
+        <td>
+          {% trip_icon trip %}<a href="{% url 'view_trip' trip.id %}">{{ trip.name }}</a>
+          <ul class="list-unstyled" data-ng-non-bindable>
+            {% if trip.leaders.count %}
+              <li>{{ trip.leaders_with_rating|slice:':5'|join:', ' }}{% if trip.leaders.count > 5 %}... ({{ trip.leaders.count }} in total){% endif %}</li>
+            {% endif %}
             {% if collapse_date %}<li><em>{{ trip.trip_date|date:"Y-m-d" }}</em></li>{% endif %}
             <li><strong>{{ trip.difficulty_rating }}</strong> {{ trip.summary }}</li>
           </ul>
         </td>
 
         {% if not collapse_date %}
-          <td class="nowrap" data-value="{{ trip.trip_date|date:'U' }}">
+          <td class="nowrap" data-sort-value="{{ trip.trip_date|date:'U' }}">
             {% if trip.in_past %}
               {{ trip.trip_date|date:"Y-m-d" }}
             {% else %}
@@ -39,16 +40,6 @@
             {% endif %}
           </td>
         {% endif %}
-        <td data-ng-non-bindable>
-          {% for leader in trip.leaders_with_rating|slice:":5" %}
-            <div class="nowrap">{{ leader }}</div>
-          {% endfor %}
-
-          {% if trip.leaders.count > 5 %}
-            ...<br>
-            <em>({{ trip.leaders.count }} in total)</em>
-          {% endif %}
-        </td>
       </tr>
 
     {% endfor %}

@@ -72,6 +72,10 @@ class Car(models.Model):
     color = models.CharField(max_length=30)
 
     def __str__(self):
+        return self.stringify()
+
+    # Made into a standalone method to be very clear we use it in-template!
+    def stringify(self) -> str:
         return (
             f"{self.color} {self.year} {self.make} "
             f"{self.model} {self.license_plate} ({self.state})"
@@ -1461,7 +1465,7 @@ class Trip(models.Model):
         if close_time and close_time < self.signups_open_at:
             raise ValidationError("Trips cannot open after they close.")
 
-    def leaders_with_rating(self):
+    def leaders_with_rating(self) -> list[str]:
         """All leaders with the rating they had at the time of the trip."""
         return [leader.name_with_rating(self) for leader in self.leaders.all()]
 

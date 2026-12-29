@@ -1,1 +1,1 @@
-<span class="label label-{{ stage.message_level }}" title="{{ stage.explanation }}">{{ stage.label }}</span>
+<span {% if show_pill %}class="label label-{{ stage.message_level }}" {% endif %}title="{{ stage.explanation }}">{{ label }}</span>

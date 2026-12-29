@@ -1,21 +1,16 @@
 {% load general_tags %}
 {% load trip_tags %}
-<table class="footable" data-ng-non-bindable>
+<table class="table table-bordered table-responsive">
   <thead>
-    <tr>
-      <th>Name</th>  {# Link out #}
-      <th data-type="numeric" class="nowrap">Date</th>
+    <tr class="active">
+      <th class="sortable">Trip</th>
+      <th class="sortable">Date</th>
       {% if approve_mode and trip_list.0.activity == 'winter_school' %}
-        <th data-hide="phone,tablet" class="nowrap">Terrain level</th>
+        <th class="sortable nowrap">Terrain level</th>
       {% endif %}
-      <th data-hide="phone,tablet" data-sort-ignore="true">Description</th>
-      {% if show_trip_stage %}
-        <th data-type="numeric" class="nowrap" data-hide="phone">Stage</th>
+      {% if show_trip_spaces %}
+        <th class="sortable">Spaces</th>
       {% endif %}
-      {% if show_signups_on_trip %}
-        <th data-type="numeric" class="nowrap">Spaces</th>
-      {% endif %}
-      <th data-hide="phone,tablet">Leaders</th>
     </tr>
   </thead>
 
@@ -28,7 +23,7 @@
             {# For past (already approved) trips, we'll reclaim the space to render approval status #}
             {% if trip.chair_approved %}
               {# We just surface the date -- more details can be found in the trip page #}
-              <span {% if trip.last_approval %}uib-tooltip="Approved {{ trip.last_approval }}"{% endif %}>
+              <span {% if trip.last_approval %}data-uib-tooltip="Approved {{ trip.last_approval }}"{% endif %}>
                 <i class="fa-solid fa-check text-success"></i>
               </span>
             {% else %}
@@ -37,57 +32,44 @@
             {% endif %}
             <a href="{% url 'view_trip_for_approval' trip.activity trip.pk %}">
           {% else %}
-            <a href="{% url 'view_trip' trip.pk %}">
             {% trip_icon trip %}
+            <a href="{% url 'view_trip' trip.pk %}">
           {% endif %}
-              {{ trip.name|truncatechars:45 }}
+            <span data-ng-non-bindable>{{ trip.name }}</span>
             </a>
+            <div>
+              <strong data-ng-non-bindable>{{ trip.difficulty_rating }}</strong>
+              <span data-ng-non-bindable>{{ trip.summary }}</span>
+            </div>
         </td>
-        <td class="nowrap" data-value="{{ trip.trip_date|date:'U' }}">
+        <td class="nowrap" data-sort-value="{{ trip.trip_date|date:'U' }}">
+          {% if approve_mode %}
+            {% if trip.info %}
+              <span data-uib-tooltip="Itinerary submitted">
+                <i class="fa-solid fa-check text-success"></i>
+              </span>
+            {% else %}
+              <span data-uib-tooltip="No itinerary!">
+                <i class="fa-solid fa-triangle-exclamation text-danger"></i>
+              </span>
+            {% endif %}
+          {% endif %}
+
           {% if trip.in_past %}
             {{ trip.trip_date|date:"Y-m-d" }}
           {% else %}
-            {{ trip.trip_date|date:"D, M j" }}
+            {# Hide day of week on small displays to eke out a bit more room. #}
+            <span class="hidden-xs">{{ trip.trip_date|date:"D, " }}</span>{{ trip.trip_date|date:"M j" }}
           {% endif %}
         </td>
 
         {% if approve_mode and trip.activity == 'winter_school' %}
-          <td>{{ trip.winter_terrain_level }}</td>
+          <td data-ng-non-bindable>{{ trip.winter_terrain_level }}</td>
         {% endif %}
 
-        <td>
-            {% if approve_mode %}
-              {% if trip.info %}
-                <span uib-tooltip="Itinerary submitted">
-                  <i class="fa-solid fa-check text-success"></i>
-                </span>
-              {% else %}
-                <span uib-tooltip="No itinerary!">
-                  <i class="fa-solid fa-triangle-exclamation text-danger"></i>
-                </span>
-              {% endif %}
-            {% endif %}
-            <strong>{{ trip.difficulty_rating }}</strong>
-          {{ trip.summary }}
-        </td>
-
-        {% if show_trip_stage %}
-          {% with signups_on_trip=trip.signups_on_trip %}
-            <td data-value="{{ trip|numeric_trip_stage_for_sorting:signups_on_trip }}">
-              {% trip_stage trip signups_on_trip %}
-            </td>
-          {% endwith %}
+        {% if show_trip_spaces %}
+          <td>{% trip_stage trip trip.signups_on_trip %}</td>
         {% endif %}
-
-        {% if show_signups_on_trip %}
-          {% with signups_on_trip=trip.signups_on_trip %}
-            <td>{{ trip.maximum_participants|subtract:signups_on_trip }} / {{ trip.maximum_participants }}</td>
-          {% endwith %}
-        {% endif %}
-
-        <td>
-          {{ trip.leaders_with_rating|slice:':5'|join:', ' }}{% if trip.leaders.count > 5 %}... ({{ trip.leaders.count }} in total){% endif %}
-        </td>
       </tr>
     {% endfor %}
   </tbody>

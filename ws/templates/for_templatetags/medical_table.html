@@ -1,15 +1,14 @@
 {% load misc_tags %}
 
-<table class="footable" data-sort="false" data-ng-non-bindable>
+<table class="table table-bordered table-responsive" data-ng-non-bindable>
   <thead>
-    <tr>
+    <tr class="active">
       <th>Name</th>
       <th>Cell</th>
-      <th class="hidden-print" data-hide="phone">Allergies</th>
-      <th class="hidden-print" data-hide="phone">Medications</th>
-      <th class="hidden-print" data-hide="phone,tablet">History</th>
-      <th data-hide="phone,tablet">ICE Contact</th>
-      <th data-hide="phone,tablet" class="nowrap">ICE Cell</th>
+      <th class="hidden-print">Allergies</th>
+      <th class="hidden-print">Medications</th>
+      <th class="hidden-print">History</th>
+      <th>ICE Contact</th>
     </tr>
   </thead>
   <tbody>
@@ -25,8 +24,10 @@
           <td>{{ true|redact:hide_sensitive_info }}</td>
         {% else %}
           {% with ec=participant.emergency_info.emergency_contact %}
-            <td><a href="mailto:{{ ec.email }}" class="nowrap">{{ ec.name }}</a> ({{ ec.relationship }})</td>
-            <td class="nowrap">{{ ec.cell_phone|format_phone_number }}</td>
+            <td>
+              <a href="mailto:{{ ec.email }}" class="nowrap" title="{{ ec.relationship }}">{{ ec.name }}</a>,
+              <span class="nowrap">{{ ec.cell_phone|format_phone_number }}</span>
+            </td>
           {% endwith %}
         {% endif %}
       </tr>

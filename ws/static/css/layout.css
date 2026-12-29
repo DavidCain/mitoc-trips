@@ -60,21 +60,6 @@ leader-select .ui-select-container {
   padding-bottom: 5px !important;
 }
 
-@media screen and (max-width:480px) {
-  .table {
-    border-collapse: separate;
-    border-spacing: .5em .2em;
-  }
-  .table-cell {
-    display:table-row;
-  }
-
-  .table-heading:after {
-    content: "";
-  }
-}
-
-
 /* Wrap participant emails for easy copying */
 .wrapped-emails {
   font-family: monospace;
@@ -247,13 +232,18 @@ dd ul {
   margin-top: 10px;
 }
 
-table.table tbody td.empty-cell {
-  /* Disable borders on empty cells in Bootstrap tables */
-  border-top: 0;
-}
-
 .blur {
    color: transparent !important;
    text-shadow: 0 0 8px rgba(0,0,0,0.5);
    cursor: default;
+}
+
+th.sortable {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+th.sortable::after {
+  content: "\21c5";
+  margin-left: 3px;
 }

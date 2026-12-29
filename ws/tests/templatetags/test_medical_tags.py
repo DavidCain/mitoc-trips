@@ -97,14 +97,26 @@ class TripInfoTest(TestCase):
             trip=trip,
             on_trip=True,
             participant__name="Car Owner",
-            participant__car=factories.CarFactory.create(make="Honda", model="Odyssey"),
+            participant__car=factories.CarFactory.create(
+                year=2009,
+                color="Silver",
+                make="Honda",
+                model="Odyssey",
+                license_plate="123 XYZ",
+                state="NH",
+            ),
         )
         factories.SignUpFactory.create(
             trip=trip,
             on_trip=True,
             participant__name="Car Renter",
             participant__car=factories.CarFactory.create(
-                make="Subaru", model="Outback"
+                color="Green",
+                year=2016,
+                make="Subaru",
+                model="Outback",
+                license_plate="559 DKP",
+                state="VT",
             ),
         )
         soup = self._render(trip, show_participants_if_no_itinerary=True)
@@ -121,8 +133,12 @@ class TripInfoTest(TestCase):
             "all trip-goers that submitted car information",
             strip_whitespace(warning.text),
         )
-        self.assertTrue(soup.find("td", string="Subaru Outback"))
-        self.assertTrue(soup.find("td", string="Honda Odyssey"))
+        self.assertTrue(
+            soup.find("td", string="Green 2016 Subaru Outback 559 DKP (VT)")
+        )
+        self.assertTrue(
+            soup.find("td", string="Silver 2009 Honda Odyssey 123 XYZ (NH)")
+        )
 
     def test_leaders_encouraged_to_submit(self):
         trip = factories.TripFactory.create(info=None)

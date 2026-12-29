@@ -214,6 +214,8 @@ class AllTripsMedicalViewTest(TestCase):
         driver = factories.ParticipantFactory.create(
             name="Trip Driver",
             car=factories.CarFactory.create(
+                year=2019,
+                color="Green",
                 license_plate="559 DKP",
                 make="Powell Motors",
                 model="Homer",
@@ -251,8 +253,9 @@ class AllTripsMedicalViewTest(TestCase):
         self.assertTrue(soup.find("td", string="Pollen"))
 
         # The driver's car info is given in a table.
-        self.assertTrue(soup.find("td", string="559 DKP"))
-        self.assertTrue(soup.find("td", string="Powell Motors Homer"))
+        self.assertTrue(
+            soup.find("td", string="Green 2019 Powell Motors Homer 559 DKP (MA)")
+        )
 
         # The itinerary of the trip is also given
         self.assertIn(plan, soup.text)

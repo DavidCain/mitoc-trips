@@ -9,30 +9,27 @@
 
 <h2> Leaders </h2>
 {% if not leaders %}
-<p>No leaders.</p>
+  <p>No leaders.</p>
 {% else %}
-<table class="footable">
+  <table class="table table-bordered table-responsive sortable-table">
     <thead>
-        <tr>
-            <th>Name</th>
-            {% for activity_enum, label in activities %}
-              <th data-hide="phone">{{ label }}</th>
-            {% endfor %}
-            <th data-sort-ignore="true">Cell</th>
-        </tr>
+      <tr class="active">
+        <th class="sortable">Name</th>
+        {% for activity_enum, label in activities %}
+        <th class="sortable">{{ label }}</th>
+        {% endfor %}
+      </tr>
     </thead>
     <tbody>
-        {% for leader in leaders %}
-        <tr>
-            <td><a href="{% url 'view_participant' leader.id %}">{{ leader.name }}</a></td>
-            {% for activity_enum, label in activities %}
-              <td> {{ leader|activity_rating:activity_enum }}</td>
-            {% endfor %}
-            <td class="nowrap">{{ leader.cell_phone|format_phone_number }}</td>
-        </tr>
+      {% for leader in leaders %}
+      <tr>
+        <td><a href="{% url 'view_participant' leader.id %}">{{ leader.name }}</a></td>
+        {% for activity_enum, label in activities %}
+        <td> {{ leader|activity_rating:activity_enum }}</td>
         {% endfor %}
+      </tr>
+      {% endfor %}
     </tbody>
-
-</table>
+  </table>
 {% endif %}
 {% endblock content %}

@@ -15,14 +15,14 @@
     {% else %}
       <form action="{% url 'deactivate_leaders' activity_enum.value %}" method="POST">
         {% csrf_token %}
-        <table class="footable">
+        <table class="table table-bordered table-responsive">
           <thead>
-            <tr>
-              <th>Name</th>
-              <th>Rating</th>
-              <th>Rating given</th>
-              <th>Last trip (any type) led </th>
-              <th data-sort-ignore="true">Deactivate</th>
+            <tr class="active">
+              <th class="sortable">Name</th>
+              <th class="sortable">Rating</th>
+              <th class="sortable">Rating given</th>
+              <th class="sortable">Last trip (any type) led </th>
+              <th>Deactivate</th>
             </tr>
           </thead>
           <tbody>

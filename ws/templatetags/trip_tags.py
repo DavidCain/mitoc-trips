@@ -118,13 +118,11 @@ def annotated_for_trip_list(trips: QuerySet[models.Trip]) -> QuerySet[AnnotatedT
 @register.inclusion_tag("for_templatetags/simple_trip_list.html")
 def simple_trip_list(
     trip_list: list[models.Trip],
-    max_title_chars: int = 45,
     collapse_date: bool = False,  # True: Instead of showing the date column, show beneath title
 ) -> dict[str, Any]:
     return {
         "today": date_utils.local_date(),
         "trip_list": trip_list,
-        "max_title_chars": max_title_chars,
         "collapse_date": collapse_date,
     }
 
@@ -133,17 +131,14 @@ def simple_trip_list(
 def trip_list_table(
     trip_list: list[models.Trip],
     approve_mode: bool = False,
-    show_trip_stage: bool = False,
-    show_signups_on_trip: bool = True,
+    show_trip_spaces: bool = False,
 ) -> dict[str, Any]:
     if approve_mode:
-        show_trip_stage = False
-        show_signups_on_trip = False
+        show_trip_spaces = False
     return {
         "trip_list": trip_list,
         "approve_mode": approve_mode,
-        "show_trip_stage": show_trip_stage,
-        "show_signups_on_trip": show_signups_on_trip,
+        "show_trip_spaces": show_trip_spaces,
     }
 
 
@@ -152,15 +147,16 @@ def trip_stage(
     trip: models.Trip,
     signups_on_trip: int,
 ) -> dict[str, Any]:
-    return {"stage": TripStage.stage_for_trip(trip, signups_on_trip)}
-
-
-@register.filter
-def numeric_trip_stage_for_sorting(
-    trip: models.Trip,
-    signups_on_trip: int,
-) -> int:
-    return TripStage.stage_for_trip(trip, signups_on_trip).value
+    stage = TripStage.stage_for_trip(trip, signups_on_trip)
+    return {
+        "stage": stage,
+        "show_pill": stage != TripStage.FCFS_OPEN,
+        "label": (
+            trip.maximum_participants - signups_on_trip
+            if stage == TripStage.FCFS_OPEN
+            else stage.label
+        ),
+    }
 
 
 @register.inclusion_tag("for_templatetags/feedback_table.html")

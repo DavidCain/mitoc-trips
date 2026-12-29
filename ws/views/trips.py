@@ -81,9 +81,9 @@ class TripView(DetailView):
 
     object: models.Trip
 
-    def get_queryset(self):
-        trips = super().get_queryset().select_related("info")
-        return trips.prefetch_related("leaders", "leaders__leaderrating_set")
+    def get_queryset(self) -> QuerySet[models.Trip]:
+        # (Formerly we showed leader ratings, which called for a prefetch)
+        return super().get_queryset().select_related("info")
 
     def get_participant_signup(self, trip=None):
         """Return viewer's signup for this trip (if one exists, else None)"""
@@ -747,9 +747,7 @@ class TripSearchView(ListView, FormView):
             form.cleaned_data["q"],
             filters=Q(**specified_filters) if specified_filters else None,
             limit=self.limit,
-            # We'll use this query on the `trip_list_table`,
-            # but with signup counts disabled. Just prefetch leaders.
-        ).prefetch_related("leaders", "leaders__leaderrating_set")
+        )
 
     @method_decorator(login_required)
     def dispatch(self, request, *args, **kwargs):
@@ -760,7 +758,7 @@ class ApproveTripsView(ListView):
     model = models.Trip
     template_name = "trips/all/manage.html"
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet[models.Trip]:
         """Filter to only *upcoming* trips needing approval, sort by those with itinerary!."""
         all_trips = super().get_queryset()
         return (
@@ -770,6 +768,7 @@ class ApproveTripsView(ListView):
                 chair_approved=False,
             )
             .select_related("info")
+            # NB: No longer used for display in the table *BUT* used for getting leader emails.
             .prefetch_related("leaders", "leaders__leaderrating_set")
             .order_by(*models.Trip.ordering_for_approval)
         )
@@ -810,7 +809,6 @@ class ApproveTripsView(ListView):
             # Notably, we only created these records starting August 26, 2025
             .annotate(last_approval=Max("chairapproval__time_created"))
             .select_related("info")
-            .prefetch_related("leaders", "leaders__leaderrating_set")
             .order_by("-trip_date")
         )
         return {

@@ -291,15 +291,15 @@
       <h3><i class="fa-solid fa-suitcase"></i> Past Trips </h3>
       {% if trips.past.on_trip %}
         <h4 class="text-center">As a Participant</h4>
-        {% simple_trip_list trips.past.on_trip 90 %}
+        {% simple_trip_list trips.past.on_trip %}
       {% endif %}
       {% if trips.past.leader %}
         <h4 class="text-center">As a Leader</h4>
-        {% simple_trip_list trips.past.leader 90 %}
+        {% simple_trip_list trips.past.leader %}
       {% endif %}
       {% if trips.past.creator %}
         <h4 class="text-center">Created</h4>
-        {% simple_trip_list trips.past.creator 90 %}
+        {% simple_trip_list trips.past.creator %}
       {% endif %}
     </div>
   </div>

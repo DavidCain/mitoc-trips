@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 from django.template import Context, Template
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from freezegun import freeze_time
 
 from ws import enums, models
@@ -26,13 +26,13 @@ class TripTagsTest(TestCase):
         soup = BeautifulSoup(html_template.render(context), "html.parser")
         table = soup.find("table")
         heading = table.find("thead").find_all("th")
-        self.assertEqual([tr.text for tr in heading], ["Trip", "Date", "Leaders"])
+        self.assertEqual([tr.text for tr in heading], ["Trip", "Date"])
 
         rows = [tr.find_all("td") for tr in table.find("tbody").find_all("tr")]
 
         date_per_trip = [
             (trip.find("a").text, rendered_date.text.strip())
-            for (trip, rendered_date, _leaders) in rows
+            for (trip, rendered_date) in rows
         ]
         # We render the dates for each trip unambiguously
         self.assertEqual(
@@ -74,7 +74,7 @@ class TripTagsTest(TestCase):
         heading = table.find("thead").find_all("th")
         self.assertEqual(
             [tr.text for tr in heading],
-            ["Name", "Date", "Terrain level", "Description", "Leaders"],
+            ["Trip", "Date", "Terrain level"],
         )
 
         rows = [tr.find_all("td") for tr in table.find("tbody").find_all("tr")]
@@ -128,23 +128,23 @@ class TripTagsTest(TestCase):
         self.assertEqual(template.render(context), "Janet Yellin (Leader)")
 
 
-class TripStageTest(TestCase):
+class TripStageTest(SimpleTestCase):
     @staticmethod
     def _render(trip: models.Trip, *, signups_on_trip: int) -> str:
         template = Template("{% load trip_tags %}{% trip_stage trip signups_on_trip %}")
         context = Context({"trip": trip, "signups_on_trip": signups_on_trip})
         return template.render(context).strip()
 
-    def test_fcfs_open(self):
-        trip = factories.TripFactory.create(algorithm="fcfs")
+    def test_fcfs_open_no_signups(self) -> None:
+        trip = factories.TripFactory.build(algorithm="fcfs", maximum_participants=8)
 
         self.assertEqual(
             self._render(trip, signups_on_trip=0),
-            '<span class="label label-success" title="Signups are accepted on a first-come, first-serve basis">Open</span>',
+            '<span title="Signups are accepted on a first-come, first-serve basis">8</span>',
         )
 
-    def test_lottery_open(self):
-        trip = factories.TripFactory.create(algorithm="lottery")
+    def test_lottery_open(self) -> None:
+        trip = factories.TripFactory.build(algorithm="lottery")
 
         self.assertEqual(
             self._render(trip, signups_on_trip=0),
@@ -152,8 +152,8 @@ class TripStageTest(TestCase):
         )
 
     @freeze_time("Jan 11 2019 20:30:00 EST")
-    def test_not_yet_open(self):
-        trip = factories.TripFactory.create(
+    def test_not_yet_open(self) -> None:
+        trip = factories.TripFactory.build(
             signups_open_at=datetime(2019, 1, 13, tzinfo=ZoneInfo("UTC"))
         )
 
@@ -162,17 +162,17 @@ class TripStageTest(TestCase):
             '<span class="label label-info" title="Not yet accepting signups">Open soon</span>',
         )
 
-    def test_full(self):
-        trip = factories.TripFactory.create(algorithm="fcfs", maximum_participants=10)
+    def test_full(self) -> None:
+        trip = factories.TripFactory.build(algorithm="fcfs", maximum_participants=10)
 
         self.assertEqual(
             self._render(trip, signups_on_trip=10),
             '<span class="label label-warning" title="Trip has no more spaces, but you can join the waitlist">Full</span>',
         )
 
-    def test_closed(self):
+    def test_closed(self) -> None:
         with freeze_time("Jan 11 2019 20:30:00 EST"):
-            trip = factories.TripFactory.create()
+            trip = factories.TripFactory.build()
 
         with freeze_time("Sep 22 2023 12:30:45 EST"):
             content = self._render(trip, signups_on_trip=10)
