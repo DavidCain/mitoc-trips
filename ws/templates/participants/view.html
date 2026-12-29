@@ -35,7 +35,7 @@
           {% csrf_token %}
           <a type="button" class="btn btn-default" href="{% url 'edit_participant' participant.id %}"><i class="fa-solid fa-pen-to-square"></i>&nbsp;Edit</a>
           <button class="btn btn-danger" type="submit">
-            <i class="fa-solid fa-fw fa-trash-can"></i>&nbsp;
+            <i class="fa-solid fa-trash-can"></i>&nbsp;
             Delete
           </button>
         </form>
@@ -117,9 +117,9 @@
       </div>
       <div class="col-md-12">
         <ul class="list-unstyled">
-          <li><i class="fa-solid fa-fw fa-envelope"></i><a href="mailto:{{ participant.email }}">{{ participant.email }}</a></li>
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:{{ participant.email }}">{{ participant.email }}</a></li>
           {% if participant.cell_phone %}
-            <li><i class="fa-solid fa-fw fa-mobile-screen-button"></i>
+            <li><i class="fa-solid fa-mobile-screen-button"></i>
               <a href="tel:{{ participant.cell_phone}}">
                 {{ participant.cell_phone|format_phone_number }}
               </a>

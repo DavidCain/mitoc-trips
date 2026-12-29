@@ -161,7 +161,7 @@
           <tr>
             <td>
               {% if application.archived %}
-                <i class="fa-regular fa-box-archive" title="Archived"></i>
+                <i class="fa-solid fa-box-archive" title="Archived" aria-label="Archived"></i>
               {% endif %}
               <a href="{% url 'view_application' activity_enum.value application.id %}">{{ application.participant.name }}</a>
             </td>

@@ -53,12 +53,12 @@
           <div class="row">
             <div class="col-sm-9">
               <ul class="list-unstyled">
-                <li><i class="fa-solid fa-fw fa-envelope"></i><a href="mailto:{{ par.email }}">{{ par.email }}</a></li>
+                <li><i class="fa-solid fa-envelope"></i><a href="mailto:{{ par.email }}">{{ par.email }}</a></li>
                 {% if par.cell_phone %}
-                  <li><i class="fa-solid fa-fw fa-mobile-screen-button"></i>{{ par.cell_phone|format_phone_number }}</li>
+                  <li><i class="fa-solid fa-mobile-screen-button"></i>{{ par.cell_phone|format_phone_number }}</li>
                 {% endif %}
                 <li>
-                  <i class="fa-solid fa-fw fa-car"></i>
+                  <i class="fa-solid fa-car"></i>
                   {{ par.car }}
               </ul>
             </div>

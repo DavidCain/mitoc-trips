@@ -77,5 +77,9 @@ def for_trip(trip: models.Trip) -> SafeString:
     if not icon:
         return mark_safe("")  # (For consistent return type)
     title = escape(_describe(trip))
-    html = f'<i class="fa-regular fa-fw {icon}" title="{title}"></i>'
+
+    # Almost everywhere else in the application, icons just add a visual aid.
+    # But when we include an icon describing the type of trip, that's *information*,
+    # and that information is not otherwise available. Use `aria-label`.
+    html = f'<span data-uib-tooltip="{title}"><i class="fa-solid {icon}" aria-label="{title}"></i></span>'
     return mark_safe(html)  # ruff: ignore[suspicious-mark-safe-usage]

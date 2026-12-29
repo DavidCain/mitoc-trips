@@ -92,15 +92,15 @@ class TripTagsTest(TestCase):
             [
                 {
                     "link": f"/winter_school/trips/{has_itinerary.pk}/",
-                    "icon_classes": ["fa-regular", "fa-fw", "fa-person-hiking"],
+                    "icon_classes": ["fa-solid", "fa-person-hiking"],
                 },
                 {
                     "link": f"/winter_school/trips/{no_itinerary1.pk}/",
-                    "icon_classes": ["fa-regular", "fa-fw", "fa-person-skiing"],
+                    "icon_classes": ["fa-solid", "fa-person-skiing"],
                 },
                 {
                     "link": f"/winter_school/trips/{no_itinerary2.pk}/",
-                    "icon_classes": ["fa-regular", "fa-fw", "fa-icicles"],
+                    "icon_classes": ["fa-solid", "fa-icicles"],
                 },
             ],
         )

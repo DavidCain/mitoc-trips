@@ -22,7 +22,7 @@
            class="btn btn-default"
            href="{% url 'view_trip_for_approval' trip.activity trip.pk %}"
            >
-           <i class="fa-solid fa-fw fa-square"></i>
+           <i class="fa-solid fa-square"></i>
            Review
         </a>
       {% else %}
@@ -34,7 +34,7 @@
              uib-tooltip="by {{ last_approval.approver.name }} {{ last_approval.time_created }}"
            {% endif %}
            >
-           <i class="fa-solid fa-fw fa-square-check"></i>
+           <i class="fa-solid fa-square-check"></i>
            Approved!
         </button>
       {% endif %}
@@ -46,7 +46,7 @@
 
 {% if is_creator or is_chair %} {# Other trip leaders cannot delete the trip #}
   <a role="button" href="{% url 'delete_trip' trip.pk%}" class="btn btn-default pull-right">
-    <i class="fa-solid fa-fw fa-trash-can"></i>&nbsp;
+    <i class="fa-solid fa-trash-can"></i>&nbsp;
     <span data-ng-bind="label || 'Delete'">Delete</span>
   </a>
 {% endif %}

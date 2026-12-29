@@ -357,7 +357,7 @@ PIPELINE = {
         # It's also served to allow its use on raw HTML pages that ignore legacy JS.
         # (Note that the hack relies on the filename containing 'fontawesome')
         "fontawesome": {
-            "source_filenames": ["@fortawesome/fontawesome-free/js/all.js"],
+            "source_filenames": ["@fortawesome/fontawesome-free/js/all.min.js"],
             "output_filename": "js/fontawesome.js",  # WARNING: don't change.
             "extra_context": {"defer": True},
         },

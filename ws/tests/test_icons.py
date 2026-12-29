@@ -82,7 +82,7 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(climbing_trip),
-            '<i class="fa-regular fa-fw fa-hand-back-fist" title="Gym climbing"></i>',
+            '<span data-uib-tooltip="Gym climbing"><i class="fa-solid fa-hand-back-fist" aria-label="Gym climbing"></i></span>',
         )
 
     def test_no_trip_type(self) -> None:
@@ -92,7 +92,7 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(circus_trip),
-            '<i class="fa-regular fa-fw fa-users" title="Circus"></i>',
+            '<span data-uib-tooltip="Circus"><i class="fa-solid fa-users" aria-label="Circus"></i></span>',
         )
 
         cabin_trip = factories.TripFactory.build(
@@ -100,7 +100,7 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(cabin_trip),
-            '<i class="fa-regular fa-fw fa-house" title="Cabin"></i>',
+            '<span data-uib-tooltip="Cabin"><i class="fa-solid fa-house" aria-label="Cabin"></i></span>',
         )
 
     def test_trip_type(self) -> None:
@@ -110,5 +110,5 @@ class TripIconTest(SimpleTestCase):
         )
         self.assertEqual(
             icons.for_trip(skating_trip),
-            '<i class="fa-regular fa-fw fa-person-skating" title="Ice skating"></i>',
+            '<span data-uib-tooltip="Ice skating"><i class="fa-solid fa-person-skating" aria-label="Ice skating"></i></span>',
         )
