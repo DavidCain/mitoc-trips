@@ -287,7 +287,6 @@ class LeaderboardView(TemplateView, FormView):
 
 
 CHARTING_SCRIPTS = [
-    "https://cdn.jsdelivr.net/npm/lodash@4.18.1/lodash.min.js",
     "https://cdn.jsdelivr.net/npm/vega@5.28.0",
     "https://cdn.jsdelivr.net/npm/vega-embed@6.25.0",
 ]
