@@ -320,7 +320,6 @@ vendor_js = [
     "lodash/lodash.js",
     "footable/js/footable.js",
     "footable/js/footable.sort.js",
-    "jquery-ui/ui/core.js",
     "jquery-ui/ui/widget.js",
     "jquery-ui/ui/mouse.js",
     "jquery-ui/ui/sortable.js",
