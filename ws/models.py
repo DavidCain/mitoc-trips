@@ -1093,7 +1093,7 @@ class Trip(models.Model):
         help_text="Ensures the trip returns safely. "
         "Can view trip itinerary, participant medical info.",
     )
-    name = models.CharField(max_length=127)
+    name = models.CharField(max_length=90)
     description = models.TextField(
         help_text=mark_safe(
             '<a href="https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet" target="_blank">'
