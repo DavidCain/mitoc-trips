@@ -243,7 +243,15 @@ th.sortable {
   user-select: none;
   cursor: pointer;
 }
+
 th.sortable::after {
   content: "\21c5";
   margin-left: 3px;
+}
+
+th.sort-ascending::after {
+  content: "\25b2";
+}
+th.sort-descending::after {
+  content: "\25bc";
 }

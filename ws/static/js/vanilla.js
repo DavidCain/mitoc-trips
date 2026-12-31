@@ -2,11 +2,21 @@ function getSortContents(element) {
     return element.getAttribute("data-sort-value") || element.textContent.trim();
 }
 
-document.querySelectorAll('table').forEach((table, _tableIndex) => {
-  table.querySelectorAll('th.sortable').forEach((header, colIndex) => {
+document.querySelectorAll('table').forEach((table) => {
+  const headers = table.querySelectorAll('th.sortable');
+
+  function resetAllSortIndicators() {
+    headers.forEach((header) => {
+      header.classList.remove("sort-ascending", "sort-descending");
+    });
+  }
+
+  headers.forEach((header, colIndex) => {
     let ascending = true;
 
     header.addEventListener('click', () => {
+      resetAllSortIndicators();
+      header.classList.add(ascending ? "sort-ascending" : "sort-descending");
       const tbody = table.querySelector('tbody');
       const rows = Array.from(tbody.querySelectorAll('tr'));
 
