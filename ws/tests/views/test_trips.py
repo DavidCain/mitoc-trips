@@ -732,6 +732,25 @@ class DeleteTripViewTest(TestCase, Helpers):
         other_reminder.refresh_from_db()
         other_approval.refresh_from_db()
 
+    def test_deleting_trip_with_feedback(self) -> None:
+        participant = factories.ParticipantFactory.create()
+        self.client.force_login(participant.user)
+
+        trip = factories.TripFactory.create(creator=participant)
+        factories.FeedbackFactory.create(trip=trip)
+        factories.FeedbackFactory.create(trip=trip)
+        other_feedback = factories.FeedbackFactory.create()
+
+        get_resp = self.client.get(f"/trips/{trip.pk}/delete/")
+        self.assertIn(b"This will delete 2 feedback records.", get_resp.content)
+
+        resp = self.client.post(f"/trips/{trip.pk}/delete/")
+        self.assertEqual(resp.status_code, 302)
+        assert isinstance(resp, HttpResponseRedirect)
+        self.assertEqual(resp.url, "/trips/")
+        self.assertFalse(models.Feedback.objects.filter(trip_id=trip.pk).exists())
+        other_feedback.refresh_from_db()
+
     def test_can_delete_your_own_trip(self) -> None:
         participant = factories.ParticipantFactory.create()
         self.client.force_login(participant.user)

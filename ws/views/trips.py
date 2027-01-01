@@ -394,6 +394,8 @@ class DeleteTripView(DeleteView, CreatorOnlyView):
         # We don't need to retain records of old chair approval
         models.ChairApprovalReminder.objects.filter(trip=self.object).delete()
         models.ChairApproval.objects.filter(trip=self.object).delete()
+        # It's very rare, but sometimes people leave feedback on canceled trips!
+        models.Feedback.objects.filter(trip=self.object).delete()
         return super().form_valid(form)
 
 
